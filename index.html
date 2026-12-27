@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="A wedding invitation. Join us as we celebrate love, family and a new beginning.">
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="monogram" href="#home" aria-label="Back to top" id="monogram">A <span>✦</span> B</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="#story">Our celebration</a><a href="#countdown">Countdown</a><a href="#programme">Programme</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="home">
+        <div class="eyebrow reveal" id="welcomeEyebrow">WITH THE BLESSINGS OF OUR FAMILIES</div>
+        <p class="script-intro reveal">Together with our families</p>
+        <h1 class="hero-title reveal"><span id="groomName">Groom Name</span><span class="ampersand">&amp;</span><span id="brideName">Bride Name</span></h1>
+        <p class="hero-subtitle reveal" id="heroDate">INVITE YOU TO CELEBRATE THEIR WEDDING</p>
+        <div class="hero-art reveal" aria-label="Decorative wedding couple illustration">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <svg viewBox="0 0 440 310" role="img" aria-label="Minimal line illustration of a bride and groom" class="couple-illustration">
+            <path d="M117 273c7-51 25-91 54-111 17-12 39-14 55-2 17 12 24 37 27 113" class="line soft"/>
+            <path d="M158 164c-3-27 5-49 25-61 18-11 43-5 54 12 10 16 9 36-1 53" class="line"/>
+            <path d="M166 133c-5-24 7-49 28-58 22-9 45 3 52 23 5 15 0 33-10 44" class="line"/>
+            <path d="M152 170c-10 34-17 71-19 103m78-107c17 32 27 67 31 107" class="line soft"/>
+            <path d="M257 273c4-46 16-85 37-111 15-19 37-27 57-19 19 8 28 29 28 53v77" class="line soft"/>
+            <path d="M284 153c-6-24 1-48 20-59 19-11 43-5 54 12 11 17 10 39-2 55" class="line"/>
+            <path d="M279 131c-3-27 13-48 35-53 23-5 42 10 47 32" class="line"/>
+            <path d="M292 165c-8 23-13 43-14 66m67-75c15 28 22 65 22 117" class="line soft"/>
+            <path d="M202 185c18 14 39 14 57 0m-65 87h184" class="line soft"/>
+            <path d="M214 190c8 7 17 10 26 10m63-10c8 7 17 10 26 10" class="line"/>
+            <path d="M218 73c-18-26-42-27-53-10m142-7c16-22 41-21 53-4" class="line soft"/>
+            <path d="M75 92c8-13 19-18 33-15m251 2c13-5 25-2 34 9" class="line soft"/>
+            <path d="M93 247c-10-10-10-22 0-31 10 9 10 21 0 31zm267-16c-8-10-7-20 4-28 8 10 7 20-4 28z" class="line soft"/>
+          </svg>
+          <span class="art-caption">a beautiful beginning</span>
+        </div>
+        <div class="hero-details reveal"><span id="heroLocation">Wedding Venue · City</span><i></i><span id="heroDay">DD · MM · YYYY</span></div>
+        <a class="text-link reveal" href="#story">SCROLL TO EXPLORE <span>↓</span></a>
+      </section>
+
+      <section class="story section-shell" id="story">
+        <div class="section-kicker">A NEW CHAPTER</div>
+        <h2 class="section-heading">Two hearts, <em>one journey.</em></h2>
+        <p class="story-copy">With joyful hearts and the love of our families, we invite you to join us as we begin a beautiful new chapter together. Your presence will make our celebration truly special.</p>
+        <div class="photo-placeholder" id="couplePhoto"><span class="photo-mark">✦</span><span>YOUR FAVOURITE PHOTO TO GO HERE</span><small>Replace with a couple photograph</small></div>
+      </section>
+
+      <section class="countdown-section section-shell" id="countdown">
+        <div class="section-kicker">THE BIG DAY IS APPROACHING</div>
+        <h2 class="section-heading">Counting down to <em>forever.</em></h2>
+        <div class="countdown-grid" aria-live="polite">
+          <div><strong id="days">000</strong><span>DAYS</span></div><b class="count-separator">:</b>
+          <div><strong id="hours">00</strong><span>HOURS</span></div><b class="count-separator">:</b>
+          <div><strong id="minutes">00</strong><span>MINUTES</span></div><b class="count-separator">:</b>
+          <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <p class="countdown-note" id="countdownMessage">A day filled with love, laughter and memories awaits.</p>
+      </section>
+
+      <section class="programme section-shell" id="programme">
+        <div class="section-kicker">SAVE THE MOMENTS</div>
+        <h2 class="section-heading">The wedding <em>programme.</em></h2>
+        <p class="section-intro">A few beautiful moments, shared with the people we love.</p>
+        <div class="timeline" id="eventTimeline"></div>
+      </section>
+
+      <section class="venue-section section-shell" id="venue">
+        <div class="section-kicker">WE CAN'T WAIT TO WELCOME YOU</div>
+        <h2 class="section-heading">The place <em>we'll meet.</em></h2>
+        <div class="venue-grid" id="venueList"></div>
+      </section>
+
+      <section class="rsvp-section section-shell" id="rsvp">
+        <div class="section-kicker">KINDLY REPLY</div>
+        <h2 class="section-heading">Will you <em>join us?</em></h2>
+        <p class="rsvp-copy">Your presence is the greatest gift. Please let us know if you can celebrate with us.</p>
+        <div class="rsvp-actions"><a class="button button-dark" id="rsvpYes" href="#">YES, WE'RE COMING <span>↗</span></a><a class="button button-light" id="rsvpNo" href="#">SORRY, WE CAN'T ATTEND <span>↗</span></a></div>
+      </section>
+
+      <section class="closing section-shell">
+        <div class="closing-flourish">❧</div>
+        <p class="script-intro">With love &amp; gratitude</p>
+        <h2>We look forward to<br><em>celebrating with you.</em></h2>
+        <p class="closing-family" id="familyName">THE FAMILY</p>
+        <div class="closing-date" id="closingDate">DD · MM · YYYY</div>
+      </section>
+    </main>
+    <footer class="site-footer"><span id="footerNames">GROOM NAME & BRIDE NAME</span><span>MADE WITH LOVE <b>♡</b></span></footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
