@@ -9,3 +9,83 @@
 @media(max-width:700px){.opening-screen:before{inset:10px}.opening-screen:after{inset:16px}.portal-frame{min-height:92dvh;padding:25px 15px}.portal-copy h1{font-size:clamp(58px,16vw,82px)}.portal-topline{font-size:7px;letter-spacing:.23em}.portal-instruction{margin-top:25px}.flow-choices{gap:8px}.flow-choice{padding:14px 12px}.choice-name{font-size:22px}.choice-sub{font-size:6px;letter-spacing:.1em}.choice-arrow{right:10px;top:12px}.opening-bottom{font-size:7px;bottom:20px;letter-spacing:.16em}.ring-a{width:94vw}.ring-b{width:84vw}.ring-c{width:72vw}.mandala{width:84vw}.site-header{height:66px}.menu-toggle{display:block}.site-nav{display:none;position:absolute;top:65px;left:0;right:0;padding:22px;background:rgba(245,241,233,.98);border-bottom:1px solid var(--line);flex-direction:column;gap:20px}.site-nav.is-open{display:flex}.site-nav a{font-size:10px}.section-shell{padding:78px 19px}.hero{min-height:calc(100svh - 66px);padding-top:55px}.hero-title{font-size:clamp(58px,15vw,88px)}.hero-art{height:225px;width:94vw;margin-top:16px}.couple-illustration{width:100%;height:100%}.orbit-one{width:205px;height:205px}.orbit-two{width:270px;height:185px}.hero-decoration-left{left:4%;top:17%}.hero-decoration-right{right:4%;bottom:18%}.hero-details{gap:9px;font-size:7px;letter-spacing:.11em;flex-wrap:wrap;justify-content:center}.script-intro{font-size:31px}.invitation-detail{padding:34px 18px}.invitation-detail p{font-size:15px}.countdown-grid{gap:7px;margin:34px auto 18px}.countdown-grid div{min-width:0;flex:1}.countdown-grid strong{font-size:clamp(30px,9vw,47px)}.countdown-grid span{font-size:6px;letter-spacing:.13em}.countdown-grid>b{font-size:20px}.timeline:before{left:71px}.timeline-item{grid-template-columns:55px 32px 1fr}.timeline-date{padding-right:8px}.timeline-date span{font-size:14px}.timeline-date small{font-size:7px}.timeline-dot{width:8px;height:8px}.event-card{padding:16px 14px}.event-card h3{font-size:23px}.event-description{font-size:14px}.venue-grid{grid-template-columns:1fr}.family-names{gap:12px;flex-direction:column}.rsvp-actions{min-height:180px;display:block;padding:0 5px}.rsvp-actions .button{width:100%;min-width:0}.button-dark{position:relative}.button-light{position:absolute;left:0;top:105px;width:100%}.button-light.is-dodging{width:calc(100% - 10px)}.site-footer{gap:15px;flex-wrap:wrap;justify-content:center;text-align:center}.photo-placeholder{height:260px}}
 @media(max-width:380px){.portal-copy h1{font-size:56px}.portal-date{font-size:8px;letter-spacing:.19em}.choice-name{font-size:19px}.choice-sub{font-size:5px}.flow-choice{padding:12px 9px}.countdown-grid strong{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+
+
+/* ROYAL BOTANICAL ART DIRECTION */
+:root{
+ --paper:#f8f2e9;--paper2:#efe2d5;--ink:#34231f;--muted:#88736b;
+ --gold:#b58a52;--gold2:#e3c99b;--line:#dfcdb8;
+ --rose:#b87978;--wine:#653b43;
+}
+body{background:#d9c4b1;color:var(--ink)}
+.page-frame{background:linear-gradient(180deg,#fbf7f0 0%,#f7efe5 48%,#f4e9de 100%);border-color:#d8c0a7}
+.opening-screen{background:
+ radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.98) 0%,rgba(250,241,229,.94) 37%,rgba(226,199,177,.98) 100%),
+ #f7eee4}
+.opening-screen:before,.opening-screen:after{border-color:rgba(142,91,72,.28)}
+.opening-aura{background:radial-gradient(circle,rgba(255,255,255,.95),rgba(244,220,203,.3) 48%,transparent 70%)}
+.portal-ring{border-color:rgba(151,102,77,.28)}
+.ring-b{border-color:rgba(151,102,77,.23)}
+.ring-c{border-color:rgba(176,130,92,.25);box-shadow:0 0 90px rgba(176,130,92,.13),inset 0 0 80px rgba(176,130,92,.08)}
+.mandala{color:rgba(155,104,77,.48)}
+.portal-topline,.portal-date,.portal-instruction{color:#80675c}
+.portal-copy h1{color:#392720;text-shadow:0 8px 30px rgba(121,74,56,.08)}
+.portal-copy h1 i,.portal-rule,.portal-flower{color:var(--rose)}
+.portal-rule span{background:linear-gradient(90deg,transparent,#bd9670)}
+.flow-choice{border-color:rgba(156,111,86,.45);background:rgba(255,251,245,.78);backdrop-filter:blur(8px)}
+.flow-choice:hover{border-color:#a66d64;box-shadow:0 18px 40px rgba(99,58,48,.13)}
+.site-header{background:rgba(250,245,237,.88);backdrop-filter:blur(16px)}
+.site-nav a{color:#725b51}
+.button-dark{background:#49302b}
+.button-light{border-color:#a77d72;color:#704b48;background:#fbf5ed}
+.section-shell{position:relative}
+.section-shell:before{content:"";position:absolute;inset:22px 3.5%;border:1px solid rgba(177,139,106,.15);pointer-events:none}
+.hero-decoration{color:#b98b78}
+.section-title,.hero-title{color:#3d2924}
+.eyebrow{color:#9a7165}
+.script-intro{color:#a36d68}
+.event-card,.invitation-detail,.venue-card{background:rgba(255,251,245,.7);border-color:#e1cdb9;box-shadow:0 18px 55px rgba(99,65,50,.055)}
+.timeline:before{background:linear-gradient(var(--rose),var(--gold2))}
+.timeline-dot{background:var(--rose);box-shadow:0 0 0 5px rgba(184,121,120,.12)}
+.site-footer{background:#efe2d6;border-color:#dfc9b5;color:#80685d}
+
+/* Curtain reveal: velvet-like panels frame the invitation before parting. */
+.curtain-stage{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.curtain-rail{position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(180deg,#6e3d40,#9b6260 45%,#d2a58d 72%,transparent);box-shadow:0 5px 18px rgba(64,35,35,.18)}
+.curtain-panel{position:absolute;top:0;bottom:0;width:clamp(72px,19vw,230px);background:
+ linear-gradient(90deg,rgba(48,23,31,.35),transparent 14%,rgba(255,222,202,.17) 27%,rgba(69,32,39,.25) 45%,rgba(240,190,169,.15) 65%,rgba(52,26,34,.3)),
+ repeating-linear-gradient(90deg,#78444a 0,#8e5557 13px,#a96d69 26px,#754047 41px);
+ box-shadow:inset -18px 0 28px rgba(38,20,25,.22),inset 12px 0 22px rgba(255,223,204,.12),0 0 35px rgba(57,31,32,.12);
+ transition:transform 1.9s cubic-bezier(.76,0,.18,1),filter 1.6s ease;
+}
+.curtain-left{left:0;transform-origin:left center;border-right:2px solid rgba(225,188,151,.48)}
+.curtain-right{right:0;transform-origin:right center;border-left:2px solid rgba(225,188,151,.48)}
+.curtain-panel:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,226,201,.13) 20px,transparent 26px 43px);mix-blend-mode:screen}
+.curtain-fold{position:absolute;top:0;bottom:0;left:22%;width:2px;background:rgba(255,221,197,.18);box-shadow:18px 0 18px rgba(35,18,22,.18),-12px 0 20px rgba(255,222,202,.12)}
+.curtain-tassel{position:absolute;bottom:15%;right:13px;color:#e8c99d;font-size:18px;text-shadow:0 1px 8px #49282d}
+.curtain-valance{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(520px,72vw);height:47px;display:flex;align-items:center;justify-content:center;gap:12px;color:#d8b58d;z-index:2;text-shadow:0 2px 5px #5c3339}
+.curtain-valance i{display:block;width:76%;height:20px;border-bottom:2px solid #a86f6a;border-radius:0 0 50% 50%;box-shadow:0 7px 0 -5px #e3c59f}
+.opening-screen--away .curtain-left{transform:translateX(-108%) rotate(-2deg);filter:brightness(1.12)}
+.opening-screen--away .curtain-right{transform:translateX(108%) rotate(2deg);filter:brightness(1.12)}
+.opening-screen--away .curtain-valance{transform:translate(-50%,-130%);transition:transform 1s .25s ease}
+.petal-layer{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none}
+.falling-petal{position:absolute;top:-12vh;left:var(--x);width:var(--size);height:calc(var(--size)*1.45);border-radius:85% 10% 80% 12%;background:linear-gradient(145deg,#f8d8d0,#c87f83 75%);opacity:0;filter:drop-shadow(0 2px 3px rgba(92,48,45,.12));animation:petalFall var(--duration) var(--delay) cubic-bezier(.32,.02,.68,.98) forwards}
+.falling-petal:nth-child(3n){background:linear-gradient(145deg,#f7e8d6,#d5a77f 78%)}
+.falling-petal:nth-child(4n){background:linear-gradient(145deg,#fff0e5,#d99a9a 78%)}
+@keyframes petalFall{
+ 0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0deg)}
+ 8%{opacity:.9}
+ 50%{transform:translate3d(var(--sway),55vh,0) rotate(260deg)}
+ 100%{opacity:0;transform:translate3d(calc(var(--sway)*-.6),115vh,0) rotate(620deg)}
+}
+@media(max-width:700px){
+ .curtain-panel{width:clamp(52px,15vw,105px)}
+ .curtain-valance{height:35px}
+ .section-shell:before{inset:12px 3%}
+}
+@media(prefers-reduced-motion:reduce){
+ .curtain-panel{transition:none!important}
+ .falling-petal{display:none!important}
+}
+
+.opening-screen--away{transition:opacity .8s 1.45s ease,visibility .8s 1.45s,clip-path 2s 1.2s cubic-bezier(.77,0,.18,1)}

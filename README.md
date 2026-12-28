@@ -31,3 +31,10 @@ Place image files in `assets/` and set the matching photo paths in `config.js`. 
 ## Local preview
 
 Open `index.html` in a modern browser. For the most reliable preview, use a local static server (for example VS Code Live Server).
+
+
+## Royal Botanical edition
+This edition adds a velvet-curtain reveal, a cascading rose-petal entrance, and a warmer ivory / antique-gold / dusty-rose palette. The guest chooses the Groom's side or Bride's side; that choice opens the curtain and selects the matching family welcome. The wedding content remains editable in `config.js`.
+
+### Publish an update
+Upload the contents of this folder (including `assets/`) to the root of your existing GitHub repository and commit the changes. GitHub Pages will redeploy automatically.
