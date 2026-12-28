@@ -6,8 +6,8 @@
 window.WEDDING_CONFIG = {
   groomName: "Chinmaya",
   brideName: "Seema",
-  groomHonorific: "Ayushman",
-  brideHonorific: "Ayushmati",
+  groomHonorific: "",
+  brideHonorific: "",
   familyName: "THE SAHOO FAMILY AND RELATIVES",
   welcomeEyebrow: "WELCOME TO THE WEDDING OF",
   weddingDate: "2027-02-07",

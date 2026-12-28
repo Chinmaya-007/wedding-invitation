@@ -27,8 +27,6 @@
   setText("familyName", safe(c.familyName, "THE SAHOO FAMILY AND RELATIVES"));
   setText("closingDate", formatDate(c.weddingDate, { day: "numeric", month: "long", year: "numeric" }).toUpperCase());
   setText("footerNames", `${groom.toUpperCase()} & ${bride.toUpperCase()}`);
-  setText("groomHonorific", safe(c.groomHonorific, "AYUSHMAN").toUpperCase());
-  setText("brideHonorific", safe(c.brideHonorific, "AYUSHMATI").toUpperCase());
   setText("brideFamilyLine", safe(c.brideFamilyLine));
   setText("storyCopy", safe(c.introMessage));
   setText("closingMessage", safe(c.closingMessage));
@@ -46,17 +44,22 @@
     photo.replaceChildren();
   }
 
-  // Opening invitation curtain: one tap reveals the full experience.
+  // Two distinct entry journeys: each side gets its own welcome context and RSVP recipient label.
   const opening = $("openingScreen");
-  const openButton = $("openInvitation");
-  const enterSite = () => {
+  const enterSite = (flow) => {
+    document.body.dataset.invitationFlow = flow;
+    const isBride = flow === "bride";
+    setText("flowWelcome", isBride ? "A warm welcome from the Bagh family" : "A warm welcome from the Sahoo family");
+    c.whatsappFamilyLabel = isBride ? "the Bagh family" : "the Sahoo family";
+    const flowMessage = `Hello ${c.whatsappFamilyLabel}, we are delighted to confirm that we will be attending the wedding of ${groom} and ${bride}. Looking forward to celebrating with you!`;
+    if (typeof phone !== "undefined" && phone.length >= 10 && typeof yes !== "undefined") yes.href = `https://wa.me/${phone}?text=${encodeURIComponent(flowMessage)}`;
     opening.classList.add("opening-screen--away");
     document.body.classList.remove("is-locked");
-    window.setTimeout(() => opening.remove(), 1500);
+    window.setTimeout(() => opening.remove(), 1450);
   };
-  document.body.classList.add("is-locked");
-  openButton.addEventListener("click", enterSite);
-  window.addEventListener("keydown", (event) => { if (event.key === "Escape" && opening.isConnected) enterSite(); });
+  document.querySelectorAll(".flow-choice").forEach((button) => {
+    button.addEventListener("click", () => enterSite(button.dataset.flow));
+  });
 
   // Live countdown to the ceremony start printed in the invitation (8 PM IST).
   const target = c.weddingDateTime ? new Date(c.weddingDateTime).getTime() : NaN;
@@ -126,58 +129,63 @@
     venueList.appendChild(card);
   });
 
-  // WhatsApp RSVP links.
+  // WhatsApp RSVP confirmation. The playful decline button is intentionally not a link.
   const phone = String(c.whatsappNumber || "").replace(/\D/g, "");
-  const makeWhatsAppUrl = (attending) => {
-    const message = attending
-      ? `Hello ${safe(c.whatsappFamilyLabel, "the family")}, we are delighted to confirm that we will be attending the wedding of ${groom} and ${bride}. Looking forward to celebrating with you!`
-      : `Hello ${safe(c.whatsappFamilyLabel, "the family")}, thank you for inviting us to the wedding of ${groom} and ${bride}. Unfortunately, we will not be able to attend. Sending our love and best wishes!`;
-    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  };
   const yes = $("rsvpYes");
-  const no = $("rsvpNo");
-  [ [yes, true], [no, false] ].forEach(([link, attending]) => {
-    if (phone.length >= 10) link.href = makeWhatsAppUrl(attending);
-    else {
-      link.href = "#rsvp";
-      link.addEventListener("click", (event) => { event.preventDefault(); alert("The family WhatsApp number will be added before the website goes live."); });
-    }
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-  });
+  const attendingMessage = `Hello ${safe(c.whatsappFamilyLabel, "the family")}, we are delighted to confirm that we will be attending the wedding of ${groom} and ${bride}. Looking forward to celebrating with you!`;
+  if (phone.length >= 10) yes.href = `https://wa.me/${phone}?text=${encodeURIComponent(attendingMessage)}`;
+  else yes.addEventListener("click", (event) => { event.preventDefault(); alert("The family WhatsApp number will be added before the website goes live."); });
+  yes.target = "_blank"; yes.rel = "noopener noreferrer";
 
-  // Playful RSVP: the decline button glides away whenever a pointer approaches it.
+  // Robust no-thanks dodge: mouse proximity, pointer entry, touch, click fallback and keyboard focus.
+  // The button is a real button (not an anchor), so it can never navigate to a placeholder URL.
   const actions = $("rsvpActions");
+  const no = $("rsvpNo");
   let dodgeCount = 0;
-  const dodgeNoButton = () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let dodgeReady = false;
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const dodgeNoButton = (event) => {
+    if (event) event.preventDefault();
     const area = actions.getBoundingClientRect();
     const button = no.getBoundingClientRect();
     if (!area.width || !area.height) return;
     no.classList.add("is-dodging");
-    const pad = 6;
-    const maxX = Math.max(pad, area.width - button.width - pad);
-    const maxY = Math.max(pad, area.height - button.height - pad);
+    dodgeReady = true;
+    const width = no.offsetWidth || button.width;
+    const height = no.offsetHeight || button.height;
+    const pad = 5;
+    const maxX = Math.max(pad, area.width - width - pad);
+    const maxY = Math.max(pad, area.height - height - pad);
+    const yesRect = yes.getBoundingClientRect();
     let x = pad, y = pad;
-    for (let attempt = 0; attempt < 16; attempt++) {
+    for (let attempt = 0; attempt < 40; attempt++) {
       x = pad + Math.random() * Math.max(0, maxX - pad);
       y = pad + Math.random() * Math.max(0, maxY - pad);
-      const yesRect = yes.getBoundingClientRect();
-      const proposed = { left: area.left + x, right: area.left + x + button.width, top: area.top + y, bottom: area.top + y + button.height };
-      const overlapsYes = !(proposed.right < yesRect.left || proposed.left > yesRect.right || proposed.bottom < yesRect.top || proposed.top > yesRect.bottom);
-      if (!overlapsYes) break;
+      const candidate = { left: area.left + x, right: area.left + x + width, top: area.top + y, bottom: area.top + y + height };
+      const overlaps = !(candidate.right < yesRect.left - 8 || candidate.left > yesRect.right + 8 || candidate.bottom < yesRect.top - 8 || candidate.top > yesRect.bottom + 8);
+      if (!overlaps) break;
     }
-    no.style.left = `${x}px`;
-    no.style.top = `${y}px`;
-    no.style.setProperty("--dodge-tilt", `${(Math.random() * 10 - 5).toFixed(1)}deg`);
+    no.style.left = `${clamp(x, pad, maxX)}px`;
+    no.style.top = `${clamp(y, pad, maxY)}px`;
+    no.style.setProperty("--dodge-tilt", `${(Math.random() * 12 - 6).toFixed(1)}deg`);
     dodgeCount++;
-    if (dodgeCount === 3) setText("rsvpWhisper", "We have a feeling you'll change your mind. ♡");
-    if (dodgeCount === 7) setText("rsvpWhisper", "Come on, the celebrations won't be the same without you! ♡");
+    if (dodgeCount === 2) setText("rsvpWhisper", "That button seems a little shy. Try the other one. ♡");
+    if (dodgeCount >= 5) setText("rsvpWhisper", "We'd really love to see you there! ♡");
   };
   no.addEventListener("pointerenter", dodgeNoButton);
-  no.addEventListener("pointerdown", (event) => { event.preventDefault(); dodgeNoButton(); });
+  no.addEventListener("pointerdown", dodgeNoButton, { passive: false });
+  no.addEventListener("touchstart", dodgeNoButton, { passive: false });
+  no.addEventListener("click", (event) => { event.preventDefault(); dodgeNoButton(event); });
   no.addEventListener("focus", dodgeNoButton);
-  no.addEventListener("click", (event) => { if (dodgeCount > 0) { event.preventDefault(); dodgeNoButton(); } });
+  no.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") dodgeNoButton(event); });
+  actions.addEventListener("pointermove", (event) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const rect = no.getBoundingClientRect();
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    if (Math.hypot(dx, dy) < 68) dodgeNoButton(event);
+  }, { passive: false });
+  window.addEventListener("resize", () => { if (dodgeReady) { no.style.left = "5px"; no.style.top = "105px"; } });
 
   // Mobile navigation.
   const toggle = $("menuToggle");
