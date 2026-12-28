@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="couple-illustration" viewBox="85 50 390 380" role="img" aria-label="Colorful vector illustration of an Indian groom and bride in traditional wedding attire">
+ <defs><style>
+.groom-figure{transform-origin:180px 380px;animation:figureSway 6s ease-in-out infinite}
+.bride-figure{transform-origin:370px 380px;animation:figureSway 6s 1s ease-in-out infinite}
+@keyframes figureSway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(1deg)}}
+</style>
+  <linearGradient id="groomCoat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8edcf"/><stop offset="1" stop-color="#d9bd83"/></linearGradient>
+  <linearGradient id="brideSkirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b83e48"/><stop offset=".55" stop-color="#8f293c"/><stop offset="1" stop-color="#5f273a"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d8bc" stop-opacity=".9"/><stop offset="1" stop-color="#c87972" stop-opacity=".75"/></linearGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c88960"/><stop offset="1" stop-color="#a96547"/></linearGradient>
+ </defs>
+ <ellipse cx="276" cy="398" rx="190" ry="15" fill="#b79d78" opacity=".18"/>
+ <!-- groom silhouette and sherwani -->
+ <g class="groom-figure">
+  <path d="M115 388Q119 337 126 283L139 211Q155 187 190 188Q225 189 239 213L251 389Z" fill="url(#groomCoat)" stroke="#b08b53" stroke-width="2"/>
+  <path d="M157 205L186 248L216 205L229 388H142Z" fill="#fff9e9" stroke="#c7a66e" stroke-width="1.5"/>
+  <path d="M185 248L200 269L215 248L222 389H168Z" fill="#d4b16e"/>
+  <path d="M132 265Q165 295 235 265" fill="none" stroke="#b08b53" stroke-width="2"/>
+  <path d="M152 224L140 276M221 224L236 276" stroke="#d8bd82" stroke-width="3"/>
+  <path d="M163 255L178 269M207 255L192 269" stroke="#a47d49" stroke-width="1.6"/>
+  <path d="M176 270L184 283L193 270" fill="none" stroke="#9b7442" stroke-width="2"/>
+  <circle cx="184" cy="294" r="3" fill="#9c7744"/><circle cx="184" cy="317" r="3" fill="#9c7744"/><circle cx="184" cy="340" r="3" fill="#9c7744"/>
+  <path d="M132 388L128 416Q151 423 174 416L174 389M199 389L199 416Q221 423 244 416L238 388" fill="#f1dfbd" stroke="#b08b53" stroke-width="2"/>
+  <path d="M125 416Q147 426 174 416L177 424H123ZM198 416Q222 426 246 416L249 424H197Z" fill="#493c36"/>
+  <!-- arms and hand -->
+  <path d="M133 222Q111 242 111 293L144 312L155 286L151 249" fill="url(#groomCoat)" stroke="#b08b53" stroke-width="2"/>
+  <path d="M234 222Q255 245 248 281L222 304L209 284L215 247" fill="url(#groomCoat)" stroke="#b08b53" stroke-width="2"/>
+  <path d="M145 299Q164 311 182 314" stroke="url(#skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M212 294Q200 308 184 314" stroke="url(#skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M148 315Q166 329 185 319Q197 314 211 307" fill="none" stroke="#bd825d" stroke-width="8" stroke-linecap="round"/>
+  <!-- neck/head -->
+  <path d="M166 177L164 202Q183 218 204 199L201 176Z" fill="url(#skin)"/>
+  <ellipse cx="184" cy="146" rx="34" ry="43" fill="url(#skin)"/>
+  <path d="M151 143Q150 100 184 99Q219 101 218 144Q199 127 166 130Z" fill="#332a26"/>
+  <path d="M149 117Q166 78 210 92Q227 100 219 125Q196 109 150 127Z" fill="#e8d4a8" stroke="#b18c51" stroke-width="2"/>
+  <path d="M155 110Q184 88 218 108L223 119Q188 108 151 129Z" fill="#b58b51"/>
+  <path d="M181 84L190 69L201 85L195 102H180Z" fill="#c7a45f" stroke="#9d7947"/>
+  <circle cx="180" cy="147" r="3" fill="#342621"/><circle cx="204" cy="147" r="3" fill="#342621"/>
+  <path d="M182 167Q192 174 202 165" fill="none" stroke="#633c31" stroke-width="2" stroke-linecap="round"/>
+  <path d="M183 139L185 157" stroke="#87503e" stroke-width="1.5"/>
+  <path d="M180 132Q184 126 190 132" fill="none" stroke="#9c3e43" stroke-width="3"/>
+  <path d="M148 182Q184 208 218 182" fill="none" stroke="#c29a5c" stroke-width="3"/>
+  <path d="M166 189L184 217L203 189" fill="none" stroke="#d1ae6f" stroke-width="2"/>
+ </g>
+ <!-- bride skirt, blouse, veil -->
+ <g class="bride-figure">
+  <path d="M300 385Q298 313 314 265Q327 236 364 230Q403 233 419 268Q434 321 444 385Q376 410 300 385Z" fill="url(#brideSkirt)" stroke="#9d644d" stroke-width="2"/>
+  <path d="M305 360Q375 385 438 360L444 385Q375 415 300 385Z" fill="#7f2839"/>
+  <path d="M314 329Q374 353 430 329M309 352Q375 380 436 352" fill="none" stroke="#e0b86e" stroke-width="3"/>
+  <path d="M323 286Q375 312 423 286" fill="none" stroke="#eacb85" stroke-width="2"/>
+  <path d="M330 244Q344 224 364 225Q390 225 408 248L397 289Q365 303 335 286Z" fill="#c54a52" stroke="#9c3542" stroke-width="2"/>
+  <path d="M329 251Q300 202 324 141Q342 91 385 104Q429 114 438 163Q446 206 416 250Q399 211 375 195Q354 217 329 251Z" fill="url(#veil)" stroke="#d2a36f" stroke-width="2"/>
+  <path d="M324 154Q350 104 395 123Q422 133 433 179" fill="none" stroke="#f8dfb7" stroke-width="4" opacity=".8"/>
+  <path d="M322 249Q371 274 418 248" fill="none" stroke="#e7bf79" stroke-width="3"/>
+  <path d="M343 239L348 263M393 238L389 263" stroke="#e8c47c" stroke-width="2"/>
+  <!-- head and hair -->
+  <ellipse cx="372" cy="157" rx="32" ry="40" fill="url(#skin)"/>
+  <path d="M341 155Q333 113 366 109Q402 103 408 144Q393 131 380 128Q357 130 341 155Z" fill="#342622"/>
+  <path d="M339 147Q345 108 376 107Q411 111 408 152" fill="none" stroke="#d4a36e" stroke-width="2"/>
+  <circle cx="359" cy="157" r="2.8" fill="#30231f"/><circle cx="384" cy="157" r="2.8" fill="#30231f"/>
+  <path d="M360 174Q373 182 385 173" fill="none" stroke="#713d34" stroke-width="2" stroke-linecap="round"/>
+  <path d="M369 143Q373 137 378 143" fill="none" stroke="#9d3b45" stroke-width="3"/>
+  <!-- jewellery -->
+  <path d="M349 144Q372 120 396 145" fill="none" stroke="#e6c16e" stroke-width="3"/>
+  <path d="M372 111V129" stroke="#e4c16f" stroke-width="2"/><circle cx="372" cy="132" r="5" fill="#d8b268"/>
+  <path d="M344 176Q372 197 400 176" fill="none" stroke="#e6c16e" stroke-width="3"/>
+  <circle cx="350" cy="183" r="4" fill="#e6c16e"/><circle cx="394" cy="183" r="4" fill="#e6c16e"/>
+  <path d="M354 201Q371 218 391 200" fill="none" stroke="#e6c16e" stroke-width="2"/>
+  <path d="M369 217L373 230L377 217" fill="#e4bf72"/>
+  <!-- dupatta details and hand -->
+  <path d="M405 180Q432 214 418 278" fill="none" stroke="#f0d3a0" stroke-width="3"/>
+  <path d="M421 277Q412 291 398 297" stroke="#b87958" stroke-width="9" stroke-linecap="round"/>
+  <path d="M335 282Q321 297 309 303" stroke="#b87958" stroke-width="9" stroke-linecap="round"/>
+  <path d="M311 303Q307 313 319 316" stroke="#b87958" stroke-width="7" stroke-linecap="round"/>
+  <!-- lehenga ornament motif -->
+  <g fill="#eac77d" opacity=".9">
+   <path d="M340 315l5 8 5-8-5-5Z"/><path d="M370 325l5 8 5-8-5-5Z"/><path d="M400 315l5 8 5-8-5-5Z"/>
+   <circle cx="354" cy="348" r="2.5"/><circle cx="390" cy="350" r="2.5"/><circle cx="420" cy="343" r="2.5"/>
+  </g>
+  <path d="M307 385Q375 408 441 385" stroke="#e7bf78" stroke-width="5" fill="none"/>
+ </g>
+</svg>
