@@ -1,44 +1,48 @@
-# Chinmaya & Seema — Wedding Invitation
+# Chinmaya & Seema — Ivory Garden Gate Wedding Invitation
 
-A lightweight, mobile-first wedding invitation website built with plain HTML, CSS and JavaScript. It is ready for GitHub Pages.
+A mobile-first, GitHub Pages-ready wedding invitation built with plain HTML, CSS and JavaScript.
+
+## Current visual direction
+
+- Warm ivory and light antique-gold opening palette.
+- One elegant architectural gate, not layered circles.
+- Twin green creepers grow up both sides of the gate; leaves unfurl and red / antique-gold blossoms open.
+- Chinmaya & Seema's names reveal after the blossoms.
+- Choosing the Groom's or Bride's family starts a cascade of gold, champagne, ruby and rose petals.
+- The rest of the invitation uses a warm ivory editorial theme.
+
+## Couple artwork
+
+The hero uses an original colorful vector illustration of the bride and groom in traditional Indian wedding attire. It is embedded as SVG in `index.html`; the standalone scalable SVG is also available at `assets/couple-illustration.svg`.
+
+## Animated wedding programme
+
+The event artwork is selected from the event name in `config.js`:
+- Matkore / Dev Pujan / Mandapchadan: ceremonial kalash.
+- Haldi Lepan: turmeric bowl with animated splash.
+- Barat Gaman: rocking dhol and sparkles.
+- Vivah Panigrahan: sacred fire.
+- Barabadhu Pratya Bartan: welcome diya.
+- Reception: chandelier and glinting crystals.
+- Sangeet: dancing figures are supported if a Sangeet event is added to the configuration. Sangeet is not listed in the current printed invitation.
+
+## Wedding configuration
+
+Edit `config.js` to update names, dates, event details, venues, map links, photographs and the WhatsApp RSVP number. The current wedding information was taken from the supplied three-page invitation PDF. The PDF does not list separate function venues or a Sangeet event, so none has been added.
+
+## RSVP
+
+- **Yes, we're coming** opens WhatsApp with a pre-filled message once `whatsappNumber` is configured.
+- **Sorry, can't attend** is a playful evasive button on pointer, touch and keyboard interaction.
 
 ## Publish on GitHub Pages
 
-1. Extract this ZIP file.
-2. Open your GitHub repository.
+1. Extract this ZIP.
+2. Open your existing GitHub repository.
 3. Choose **Add file → Upload files**.
-4. Upload the contents of the `wedding-invitation-site` folder (including `assets/`) into the repository root. Do not upload only the outer folder.
-5. Commit the changes.
-6. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then Save.
+4. Upload the contents of the `wedding-invitation-site` folder, including `assets/`, into the repository root.
+5. Commit the changes. GitHub Pages will redeploy automatically.
 
-## Wedding content
+For a local preview, open `index.html` in a modern browser or run a local static server such as VS Code Live Server.
 
-Edit `config.js` to update names, dates, event times, venues, maps, photographs and the WhatsApp RSVP number. The current details were transcribed from the supplied three-page invitation PDF. Function venues/times not printed in the PDF have not been invented.
-
-## Two invitation journeys
-
-The opening screen offers separate Groom's side and Bride's side entry buttons. Each journey displays a distinct family welcome and sets the corresponding family label for RSVP messaging.
-
-## RSVP behaviour
-
-- **Yes, we're coming** opens WhatsApp with a pre-filled confirmation message once `whatsappNumber` is configured.
-- **Sorry, can't attend** is intentionally a playful evasive button. It moves away on mouse approach, pointer/touch interaction and keyboard activation. It is a button, not a link, so it cannot accidentally navigate to a placeholder URL. On touch devices it dodges on touch start rather than depending on hover.
-
-## Add photographs later
-
-Place image files in `assets/` and set the matching photo paths in `config.js`. The couple illustration currently included is the line-art illustration from the invitation artwork.
-
-## Local preview
-
-Open `index.html` in a modern browser. For the most reliable preview, use a local static server (for example VS Code Live Server).
-
-
-## Royal Botanical edition
-This edition adds a velvet-curtain reveal, a cascading rose-petal entrance, and a warmer ivory / antique-gold / dusty-rose palette. The guest chooses the Groom's side or Bride's side; that choice opens the curtain and selects the matching family welcome. The wedding content remains editable in `config.js`.
-
-### Publish an update
-Upload the contents of this folder (including `assets/`) to the root of your existing GitHub repository and commit the changes. GitHub Pages will redeploy automatically.
-
-
-## Aurora / Architectural Reveal edition
-The previous curtain and falling-petal entrance has been removed. The new opening uses a deep forest-ink cinematic backdrop, a fine architectural arch that draws itself in stages, slowly appearing monogram and names, then a delayed family-side choice. On entry, subtle champagne light particles rise as the invitation transitions into the warm ivory site. No curtain, no flower/petal animation.
+The site respects `prefers-reduced-motion` and includes responsive styling for mobile screens.

@@ -49,17 +49,19 @@
   const particleField = $("particleField");
   const releaseParticles = () => {
     if (!particleField || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const count = window.innerWidth < 600 ? 22 : 38;
+    const count = window.innerWidth < 600 ? 26 : 44;
+    const palette = ["petal-gold", "petal-red", "petal-champagne", "petal-rose"];
     for (let i = 0; i < count; i++) {
-      const dot = document.createElement("i");
-      dot.className = "celebration-particle";
-      dot.style.setProperty("--x", `${Math.random() * 100}%`);
-      dot.style.setProperty("--drift", `${Math.round(Math.random() * 180 - 90)}px`);
-      dot.style.setProperty("--size", `${2 + Math.random() * 3}px`);
-      dot.style.setProperty("--duration", `${2.8 + Math.random() * 2.8}s`);
-      dot.style.setProperty("--delay", `${Math.random() * .8}s`);
-      particleField.appendChild(dot);
-      window.setTimeout(() => dot.remove(), 6500);
+      const petal = document.createElement("i");
+      petal.className = `entry-petal ${palette[i % palette.length]}`;
+      petal.style.setProperty("--x", `${Math.random() * 100}%`);
+      petal.style.setProperty("--drift", `${Math.round(Math.random() * 180 - 90)}px`);
+      petal.style.setProperty("--size", `${8 + Math.random() * 11}px`);
+      petal.style.setProperty("--duration", `${3.8 + Math.random() * 3.4}s`);
+      petal.style.setProperty("--delay", `${Math.random() * 1.1}s`);
+      petal.style.setProperty("--spin", `${Math.round(Math.random() * 600 + 360)}deg`);
+      particleField.appendChild(petal);
+      window.setTimeout(() => petal.remove(), 8500);
     }
   };
 
@@ -107,16 +109,32 @@
   const venueById = new Map(venues.map((venue) => [venue.id, venue]));
   const timeline = $("eventTimeline");
   if (!events.length) timeline.innerHTML = '<p class="empty-note">Wedding programme details will be added soon.</p>';
+  const eventArtwork = (event) => {
+    const name = String(event.name || "").toLowerCase();
+    if (name.includes("haldi")) return { type: "haldi", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><path class="haldi-splash" d="M60 12C49 28 46 34 60 45 74 34 71 28 60 12ZM25 28C15 40 15 45 25 52 35 45 35 40 25 28ZM95 23C84 37 85 43 95 49 105 43 106 37 95 23Z"/><path class="haldi-bowl" d="M23 52Q60 68 97 52L88 78Q60 91 32 78Z"/><ellipse cx="60" cy="53" rx="38" ry="9" class="haldi-top"/><path class="haldi-ripple" d="M43 50q17-8 34 0"/></svg>` };
+    if (name.includes("sangeet")) return { type: "sangeet", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><path class="dance-note" d="M17 16q8-9 15 0t15 0M80 17q8-9 15 0t15 0"/><g class="dancer dancer-one"><circle cx="39" cy="22" r="8"/><path d="M39 31L34 55 17 68M35 50L54 63M35 42L18 37M35 42L55 31" /></g><g class="dancer dancer-two"><circle cx="82" cy="20" r="8"/><path d="M82 29L87 54 103 69M86 48L69 65M86 40L105 33M86 40L68 29"/></g><path class="dance-ground" d="M14 79Q60 87 106 79"/></svg>` };
+    if (name.includes("matkore") || name.includes("dev pujan") || name.includes("mandap")) return { type: "ritual", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><path class="ritual-leaf" d="M25 39Q13 19 31 15Q45 29 25 39ZM95 39Q107 19 89 15Q75 29 95 39Z"/><path class="kalash" d="M42 35Q60 26 78 35L74 67Q60 78 46 67Z"/><path class="kalash-neck" d="M45 35L42 26H78L75 35Z"/><path class="kalash-band" d="M44 48Q60 54 76 48M46 60Q60 65 74 60"/><path class="kalash-coconut" d="M51 25Q49 10 60 8Q71 10 69 25Z"/><path class="ritual-base" d="M32 78H88"/></svg>` };
+    if (name.includes("barat") || name.includes("baraat")) return { type: "baraat", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><g class="dhol"><path d="M39 28Q60 18 81 28L75 66Q60 77 45 66Z"/><path d="M39 28L45 66M81 28L75 66M43 40L77 40M45 57L75 57"/><path d="M31 25L88 70M87 24L32 70"/></g><path class="baraat-spark" d="M18 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM101 15l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path class="baraat-line" d="M16 80Q60 87 104 80"/></svg>` };
+    if (name.includes("vivah") || name.includes("panigrahan")) return { type: "vivah", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><path class="sacred-flame flame-a" d="M60 9Q77 30 61 43Q67 25 52 20Q54 34 43 43Q30 61 60 73Q91 62 76 42Q76 55 68 58Q79 34 60 9Z"/><path class="flame-core" d="M60 39Q74 55 60 65Q46 56 60 39Z"/><path class="fire-base" d="M26 75Q60 65 94 75M36 83Q60 76 84 83"/></svg>` };
+    if (name.includes("barabadhu") || name.includes("pratya")) return { type: "welcome", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><path class="welcome-diya" d="M28 56Q60 75 92 56Q84 82 60 83Q36 82 28 56Z"/><path class="welcome-flame" d="M60 10Q78 34 60 55Q42 34 60 10Z"/><path class="welcome-halo" d="M37 43Q60 23 83 43"/><circle class="welcome-star" cx="23" cy="28" r="3"/><circle class="welcome-star" cx="97" cy="28" r="3"/></svg>` };
+    if (name.includes("reception")) return { type: "reception", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><path class="chandelier" d="M60 9V23M35 25H85M43 25L33 52M60 25V59M77 25L87 52M25 53H41M79 53H95M46 61Q60 71 74 61"/><path class="chandelier-crystal" d="M29 55l5 12 5-12M56 60l4 16 4-16M81 55l5 12 5-12"/><path class="reception-spark" d="M17 19l3 7 7 3-7 3-3 7-3-7-7-3 7-3ZM101 15l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg>` };
+    return { type: "celebration", svg: `<svg viewBox="0 0 120 92" aria-hidden="true"><path class="celebration-spark" d="M60 8l5 18 18 5-18 5-5 18-5-18-18-5 18-5ZM22 53l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM98 50l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/></svg>` };
+  };
+
   events.forEach((event, index) => {
     const venue = event.venueId ? venueById.get(event.venueId) : null;
     const article = document.createElement("article");
     article.className = "timeline-item reveal";
     const date = formatDate(event.date, { day: "2-digit", month: "short" }).toUpperCase();
     const day = safe(event.day, formatDate(event.date, { weekday: "long" }).toUpperCase());
+    const artwork = eventArtwork(event);
     article.innerHTML = `
       <div class="timeline-date"><span>${date}</span><small>${day}</small></div>
       <div class="timeline-dot" aria-hidden="true"></div>
-      <div class="event-card"><span class="event-number">MOMENT 0${index + 1}</span><h3></h3><p class="event-time"></p><p class="event-description"></p><p class="event-venue"></p></div>`;
+      <div class="event-card event-card--${artwork.type}">
+        <div class="event-motif" aria-hidden="true">${artwork.svg}</div>
+        <div class="event-copy"><span class="event-number">MOMENT 0${index + 1}</span><h3></h3><p class="event-time"></p><p class="event-description"></p><p class="event-venue"></p></div>
+      </div>`;
     article.querySelector("h3").textContent = safe(event.name, "Wedding Function");
     article.querySelector(".event-time").textContent = safe(event.time, "Time to be announced");
     article.querySelector(".event-description").textContent = safe(event.description, "We look forward to celebrating this special moment with you.");
