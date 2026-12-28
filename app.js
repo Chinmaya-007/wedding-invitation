@@ -15,6 +15,23 @@
   const groom = safe(c.groomName, "Groom Name");
   const bride = safe(c.brideName, "Bride Name");
 
+  // Build the opening names as individual characters for a choreographed reveal.
+  const animateName = (id, value) => {
+    const host = $(id);
+    if (!host) return;
+    host.setAttribute("aria-label", value);
+    host.replaceChildren(...Array.from(value).map((character, index) => {
+      const span = document.createElement("span");
+      span.className = "opening-letter";
+      span.style.setProperty("--letter-index", index);
+      span.style.animationDelay = `${3.35 + index * 0.045}s`;
+      span.textContent = character === " " ? "\u00a0" : character;
+      return span;
+    }));
+  };
+  animateName("openingGroomName", groom);
+  animateName("openingBrideName", bride);
+
   setText("groomName", groom.toUpperCase());
   setText("brideName", bride.toUpperCase());
   setText("detailGroom", groom.toUpperCase());
@@ -50,12 +67,14 @@
   const releaseParticles = () => {
     if (!particleField || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const count = window.innerWidth < 600 ? 26 : 44;
-    const palette = ["petal-gold", "petal-red", "petal-champagne", "petal-rose"];
+    const palette = ["petal-gold", "petal-ruby", "petal-champagne", "petal-rose"];
     for (let i = 0; i < count; i++) {
       const petal = document.createElement("i");
       petal.className = `entry-petal ${palette[i % palette.length]}`;
       petal.style.setProperty("--x", `${Math.random() * 100}%`);
-      petal.style.setProperty("--drift", `${Math.round(Math.random() * 180 - 90)}px`);
+      const drift = Math.round(Math.random() * 180 - 90);
+      petal.style.setProperty("--drift", `${drift}px`);
+      petal.style.setProperty("--drift-end", `${Math.round(-drift * 0.6)}px`);
       petal.style.setProperty("--size", `${8 + Math.random() * 11}px`);
       petal.style.setProperty("--duration", `${3.8 + Math.random() * 3.4}s`);
       petal.style.setProperty("--delay", `${Math.random() * 1.1}s`);
@@ -223,6 +242,26 @@
   }, { passive: false });
   window.addEventListener("resize", () => { if (dodgeReady) { no.style.left = "5px"; no.style.top = "105px"; } });
 
+  // Gentle, pointer-based depth on the couple portrait (disabled on touch / reduced motion).
+  const heroArt = document.querySelector(".hero-art");
+  if (heroArt && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroArt.addEventListener("pointermove", (event) => {
+      const rect = heroArt.getBoundingClientRect();
+      const dx = (event.clientX - rect.left) / rect.width - .5;
+      const dy = (event.clientY - rect.top) / rect.height - .5;
+      heroArt.style.setProperty("--tilt-x", `${(-dy * 3.5).toFixed(2)}deg`);
+      heroArt.style.setProperty("--tilt-y", `${(dx * 4.5).toFixed(2)}deg`);
+      heroArt.style.setProperty("--float-x", `${(dx * 8).toFixed(1)}px`);
+      heroArt.style.setProperty("--float-y", `${(dy * 7).toFixed(1)}px`);
+    });
+    heroArt.addEventListener("pointerleave", () => {
+      heroArt.style.setProperty("--tilt-x", "0deg");
+      heroArt.style.setProperty("--tilt-y", "0deg");
+      heroArt.style.setProperty("--float-x", "0px");
+      heroArt.style.setProperty("--float-y", "0px");
+    });
+  }
+
   // Mobile navigation.
   const toggle = $("menuToggle");
   const nav = $("siteNav");
@@ -239,6 +278,7 @@
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
   }), { threshold: 0.12 });
+  document.querySelectorAll(".section-kicker, .section-heading, .section-intro, .countdown-grid, .countdown-note, .invitation-detail, .photo-placeholder, .family-names, .rsvp-actions").forEach((el) => el.classList.add("reveal"));
   document.querySelectorAll(".reveal, .timeline-item, .venue-card").forEach((el, index) => {
     el.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 90}ms`);
     observer.observe(el);

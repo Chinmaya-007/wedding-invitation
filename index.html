@@ -5,70 +5,85 @@
 <meta name="description" content="Chinmaya and Seema invite you to celebrate their wedding on 7 February 2027 in Sambalpur.">
 <title>Chinmaya & Seema — A Wedding Celebration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/chinmaya-seema-couple.webp">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body class="is-locked">
 <div class="opening-screen" id="openingScreen">
-  <div class="opening-stage" aria-hidden="true">
-    <div class="gate-halo"></div>
-    <svg class="gate-art" viewBox="0 0 560 650" fill="none" role="presentation">
+  <div class="opening-art" aria-hidden="true">
+    <div class="opening-light"></div>
+    <svg class="garden-gate" viewBox="0 0 760 860" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="gateGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#9d7741"/><stop offset=".48" stop-color="#d8bd82"/><stop offset="1" stop-color="#a67f48"/>
+        <linearGradient id="archMetal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9b7544"/><stop offset=".45" stop-color="#e0c68e"/><stop offset="1" stop-color="#a77b43"/>
         </linearGradient>
-        <linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#9c9b65"/><stop offset="1" stop-color="#63785a"/>
+        <linearGradient id="vineGreen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#71865c"/><stop offset="1" stop-color="#3f694e"/>
         </linearGradient>
+        <linearGradient id="leafGreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8fa06c"/><stop offset="1" stop-color="#486b4d"/>
+        </linearGradient>
+        <g id="blossom-pink" class="blossom blossom-pink">
+          <path d="M0-15C-12-29-23-17-14-5C-29-1-24 15-9 12C-4 28 9 25 10 11C26 14 29-2 14-7C20-23 5-29 0-15Z" fill="#c86b65"/>
+          <circle r="5" fill="#e8c477"/><circle r="2" fill="#7c5539"/>
+        </g>
+        <g id="blossom-gold" class="blossom blossom-gold">
+          <path d="M0-14C-11-27-22-14-13-4C-26 2-19 17-7 11C0 26 14 20 10 8C25 9 26-7 12-9C15-24 3-27 0-14Z" fill="#d5a34f"/>
+          <circle r="4.5" fill="#f4dfaa"/><circle r="1.8" fill="#916538"/>
+        </g>
       </defs>
-      <path class="gate-stroke gate-outer" d="M52 626V278C52 145 154 42 280 42s228 103 228 236v348"/>
-      <path class="gate-stroke gate-inner" d="M75 626V282C75 162 166 65 280 65s205 97 205 217v344"/>
-      <path class="gate-stroke gate-crossbar" d="M40 626H520M75 610H485"/>
-      <path class="gate-stroke gate-top" d="M242 44l38-29 38 29M258 65l22-17 22 17"/>
-      <!-- Left climbing creeper -->
-      <g class="creeper creeper-left">
-        <path class="vine-stem" d="M76 622C93 564 67 529 88 475S65 385 93 326 80 216 139 157 174 100 194 82"/>
-        <path class="vine-branch" d="M88 475C42 461 48 431 33 416M91 397C130 386 133 360 142 342M96 315C54 302 58 273 43 254M123 205C158 206 164 184 170 163"/>
-        <g class="vine-leaf leaf-l1" transform="translate(37 416) rotate(-28)"><path d="M0 0C-26-25-49-20-48 1-36 23-13 21 0 0Z"/></g>
-        <g class="vine-leaf leaf-l2" transform="translate(142 342) rotate(24)"><path d="M0 0C26-25 49-20 48 1 36 23 13 21 0 0Z"/></g>
-        <g class="vine-leaf leaf-l3" transform="translate(43 254) rotate(-24)"><path d="M0 0C-25-24-45-20-43 0-30 20-12 19 0 0Z"/></g>
-        <g class="vine-leaf leaf-l4" transform="translate(170 163) rotate(25)"><path d="M0 0C24-24 45-20 43 0 30 20 12 19 0 0Z"/></g>
-        <g class="vine-leaf leaf-l5" transform="translate(120 205) rotate(-25)"><path d="M0 0C-24-24-44-18-42 1-29 21-11 18 0 0Z"/></g>
-        <g class="vine-leaf leaf-l6" transform="translate(190 100) rotate(20)"><path d="M0 0C24-24 44-18 42 1 29 21 11 18 0 0Z"/></g>
-        <g class="vine-flower bloom-f1" transform="translate(90 476)"><circle cx="0" cy="-6" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="5" r="5"/><circle cx="-3.5" cy="5" r="5"/><circle cx="-5.7" cy="-1.8" r="5"/><circle r="3" class="flower-core"/></g>
-        <g class="vine-flower bloom-f2" transform="translate(98 316)"><circle cx="0" cy="-5" r="4.5"/><circle cx="4.8" cy="-1.5" r="4.5"/><circle cx="3" cy="4" r="4.5"/><circle cx="-3" cy="4" r="4.5"/><circle cx="-4.8" cy="-1.5" r="4.5"/><circle r="2.5" class="flower-core"/></g>
-        <g class="vine-flower bloom-f3" transform="translate(176 103)"><circle cx="0" cy="-7" r="5.5"/><circle cx="6.7" cy="-2.2" r="5.5"/><circle cx="4.1" cy="5.7" r="5.5"/><circle cx="-4.1" cy="5.7" r="5.5"/><circle cx="-6.7" cy="-2.2" r="5.5"/><circle r="3" class="flower-core"/></g>
+
+      <!-- A single palace-inspired garden gate -->
+      <path class="gate-line gate-outer" d="M92 822V354C92 170 218 58 380 58S668 170 668 354V822"/>
+      <path class="gate-line gate-inner" d="M118 822V357C118 193 230 84 380 84S642 193 642 357V822"/>
+      <path class="gate-line gate-top-detail" d="M340 59Q380 20 420 59M354 83Q380 58 406 83"/>
+      <path class="gate-line gate-base" d="M68 822H692M93 801H667"/>
+      <path class="gate-line gate-column" d="M92 350H122M92 364H122M642 350H668M642 364H668M82 822V810H132V822M628 822V810H678V822"/>
+
+      <!-- Left botanical climber -->
+      <g class="climber climber-left">
+        <path class="vine-main" d="M112 815C134 760 107 710 125 650S105 550 125 485S108 390 132 325S120 235 148 180S158 115 165 96"/>
+        <path class="vine-tendril" d="M125 651C88 640 82 606 68 580M125 541C157 536 165 510 172 490M132 414C96 404 88 372 75 350M144 292C171 280 175 254 178 230M155 181C130 162 136 132 124 113"/>
+        <g class="leaf leaf-a" transform="translate(70 582) rotate(-30)"><path d="M0 0C-31-30-57-19-49 6C-37 32-12 24 0 0Z"/><path d="M-2 0L-39 5"/></g>
+        <g class="leaf leaf-b" transform="translate(164 492) rotate(25)"><path d="M0 0C31-30 57-19 49 6C37 32 12 24 0 0Z"/><path d="M2 0L39 5"/></g>
+        <g class="leaf leaf-c" transform="translate(76 351) rotate(-25)"><path d="M0 0C-29-27-52-18-46 6C-35 29-12 23 0 0Z"/><path d="M-2 0L-36 5"/></g>
+        <g class="leaf leaf-d" transform="translate(176 235) rotate(22)"><path d="M0 0C29-27 52-18 46 6C35 29 12 23 0 0Z"/><path d="M2 0L36 5"/></g>
+        <g class="leaf leaf-e" transform="translate(129 128) rotate(-32)"><path d="M0 0C-25-24-46-16-40 5C-30 26-10 19 0 0Z"/><path d="M-2 0L-31 4"/></g>
+        <g class="bloom bloom-a" transform="translate(125 646)"><use href="#blossom-pink"/></g>
+        <g class="bloom bloom-b" transform="translate(132 420)"><use href="#blossom-gold"/></g>
+        <g class="bloom bloom-c" transform="translate(165 154)"><use href="#blossom-pink"/></g>
       </g>
-      <!-- Mirrored right climbing creeper -->
-      <g class="creeper creeper-right" transform="translate(560 0) scale(-1 1)">
-        <path class="vine-stem" d="M76 622C93 564 67 529 88 475S65 385 93 326 80 216 139 157 174 100 194 82"/>
-        <path class="vine-branch" d="M88 475C42 461 48 431 33 416M91 397C130 386 133 360 142 342M96 315C54 302 58 273 43 254M123 205C158 206 164 184 170 163"/>
-        <g class="vine-leaf leaf-l1" transform="translate(37 416) rotate(-28)"><path d="M0 0C-26-25-49-20-48 1-36 23-13 21 0 0Z"/></g>
-        <g class="vine-leaf leaf-l2" transform="translate(142 342) rotate(24)"><path d="M0 0C26-25 49-20 48 1 36 23 13 21 0 0Z"/></g>
-        <g class="vine-leaf leaf-l3" transform="translate(43 254) rotate(-24)"><path d="M0 0C-25-24-45-20-43 0-30 20-12 19 0 0Z"/></g>
-        <g class="vine-leaf leaf-l4" transform="translate(170 163) rotate(25)"><path d="M0 0C24-24 45-20 43 0 30 20 12 19 0 0Z"/></g>
-        <g class="vine-leaf leaf-l5" transform="translate(120 205) rotate(-25)"><path d="M0 0C-24-24-44-18-42 1-29 21-11 18 0 0Z"/></g>
-        <g class="vine-leaf leaf-l6" transform="translate(190 100) rotate(20)"><path d="M0 0C24-24 44-18 42 1 29 21 11 18 0 0Z"/></g>
-        <g class="vine-flower bloom-f1" transform="translate(90 476)"><circle cx="0" cy="-6" r="5"/><circle cx="5.7" cy="-1.8" r="5"/><circle cx="3.5" cy="5" r="5"/><circle cx="-3.5" cy="5" r="5"/><circle cx="-5.7" cy="-1.8" r="5"/><circle r="3" class="flower-core"/></g>
-        <g class="vine-flower bloom-f2" transform="translate(98 316)"><circle cx="0" cy="-5" r="4.5"/><circle cx="4.8" cy="-1.5" r="4.5"/><circle cx="3" cy="4" r="4.5"/><circle cx="-3" cy="4" r="4.5"/><circle cx="-4.8" cy="-1.5" r="4.5"/><circle r="2.5" class="flower-core"/></g>
-        <g class="vine-flower bloom-f3" transform="translate(176 103)"><circle cx="0" cy="-7" r="5.5"/><circle cx="6.7" cy="-2.2" r="5.5"/><circle cx="4.1" cy="5.7" r="5.5"/><circle cx="-4.1" cy="5.7" r="5.5"/><circle cx="-6.7" cy="-2.2" r="5.5"/><circle r="3" class="flower-core"/></g>
+
+      <!-- Mirrored right botanical climber -->
+      <g class="climber climber-right" transform="translate(760 0) scale(-1 1)">
+        <path class="vine-main" d="M112 815C134 760 107 710 125 650S105 550 125 485S108 390 132 325S120 235 148 180S158 115 165 96"/>
+        <path class="vine-tendril" d="M125 651C88 640 82 606 68 580M125 541C157 536 165 510 172 490M132 414C96 404 88 372 75 350M144 292C171 280 175 254 178 230M155 181C130 162 136 132 124 113"/>
+        <g class="leaf leaf-a" transform="translate(70 582) rotate(-30)"><path d="M0 0C-31-30-57-19-49 6C-37 32-12 24 0 0Z"/><path d="M-2 0L-39 5"/></g>
+        <g class="leaf leaf-b" transform="translate(164 492) rotate(25)"><path d="M0 0C31-30 57-19 49 6C37 32 12 24 0 0Z"/><path d="M2 0L39 5"/></g>
+        <g class="leaf leaf-c" transform="translate(76 351) rotate(-25)"><path d="M0 0C-29-27-52-18-46 6C-35 29-12 23 0 0Z"/><path d="M-2 0L-36 5"/></g>
+        <g class="leaf leaf-d" transform="translate(176 235) rotate(22)"><path d="M0 0C29-27 52-18 46 6C35 29 12 23 0 0Z"/><path d="M2 0L36 5"/></g>
+        <g class="leaf leaf-e" transform="translate(129 128) rotate(-32)"><path d="M0 0C-25-24-46-16-40 5C-30 26-10 19 0 0Z"/><path d="M-2 0L-31 4"/></g>
+        <g class="bloom bloom-a" transform="translate(125 646)"><use href="#blossom-gold"/></g>
+        <g class="bloom bloom-b" transform="translate(132 420)"><use href="#blossom-pink"/></g>
+        <g class="bloom bloom-c" transform="translate(165 154)"><use href="#blossom-gold"/></g>
       </g>
-      <g class="gate-ornament"><path d="M280 34l6 8-6 8-6-8 6-8Z"/><circle cx="280" cy="42" r="2"/></g>
     </svg>
   </div>
+
   <div class="opening-content">
-    <div class="opening-overline"><span></span> WITH THE BLESSINGS OF OUR FAMILIES <span></span></div>
-    <p class="portal-pretitle">A celebration of love and togetherness</p>
-    <div class="opening-names-wrap">
-      <h1 class="opening-names">Chinmaya <em>&</em> Seema</h1>
-      <div class="opening-rule"><span></span><b>✦</b><span></span></div>
-      <p class="opening-date">07 FEBRUARY 2027 <i>·</i> SAMBALPUR</p>
-    </div>
+    <div class="crest-mark"><span>C</span><i>&</i><span>S</span></div>
+    <p class="opening-overline">WITH THE BLESSINGS OF OUR FAMILIES</p>
+    <p class="opening-kicker">A celebration of love & togetherness</p>
+    <h1 class="opening-names"><span id="openingGroomName">Chinmaya</span><em>&</em><span id="openingBrideName">Seema</span></h1>
+    <div class="name-divider"><span></span><b>✦</b><span></span></div>
+    <p class="opening-date">07 FEBRUARY 2027 <i>·</i> SAMBALPUR</p>
     <p class="opening-prompt">CHOOSE YOUR INVITATION</p>
     <div class="flow-choices">
-      <button class="flow-choice" data-flow="groom"><span class="choice-index">01 /</span><span class="choice-name">Groom's family</span><span class="choice-sub">A WELCOME FROM THE SAHOO FAMILY</span><span class="choice-arrow">↗</span></button>
-      <button class="flow-choice" data-flow="bride"><span class="choice-index">02 /</span><span class="choice-name">Bride's family</span><span class="choice-sub">A WELCOME FROM THE BAGH FAMILY</span><span class="choice-arrow">↗</span></button>
+      <button class="flow-choice" data-flow="groom"><span class="choice-index">01 /</span><span class="choice-name">Groom's family</span><span class="choice-sub">THE SAHOO FAMILY</span><span class="choice-arrow">↗</span></button>
+      <button class="flow-choice" data-flow="bride"><span class="choice-index">02 /</span><span class="choice-name">Bride's family</span><span class="choice-sub">THE BAGH FAMILY</span><span class="choice-arrow">↗</span></button>
     </div>
-    <div class="opening-footnote">ROYAL RETREAT <span>—</span> AINTHAPALI <span>—</span> ODISHA</div>
+    <p class="opening-location">ROYAL RETREAT · AINTHAPALI · ODISHA</p>
   </div>
   <div class="opening-grain" aria-hidden="true"></div>
 </div>
@@ -77,86 +92,30 @@
 <div class="ambient-grain" aria-hidden="true"></div><div class="page-frame"><div class="scroll-progress" id="scrollProgress"></div>
 <header class="site-header"><a class="monogram" href="#home" aria-label="Back to top" id="monogram">C <span>✦</span> S</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="site-nav" id="siteNav"><a href="#story">The invitation</a><a href="#countdown">Countdown</a><a href="#programme">Programme</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></nav></header>
 <main>
-<section class="hero section-shell" id="home"><div class="hero-decoration hero-decoration-left">✳</div><div class="hero-decoration hero-decoration-right">✳</div><div class="eyebrow reveal" id="welcomeEyebrow">WELCOME TO THE WEDDING OF</div><p class="script-intro reveal" id="flowWelcome">Your presence is joyfully requested</p><h1 class="hero-title reveal"><span id="groomName">CHINMAYA</span><span class="ampersand">and</span><span id="brideName">SEEMA</span></h1><div class="hero-rule reveal"></div><div class="hero-art reveal">
-<svg class="couple-illustration" viewBox="85 50 390 380" role="img" aria-label="Colorful vector illustration of an Indian groom and bride in traditional wedding attire">
- <defs>
-  <linearGradient id="groomCoat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8edcf"/><stop offset="1" stop-color="#d9bd83"/></linearGradient>
-  <linearGradient id="brideSkirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b83e48"/><stop offset=".55" stop-color="#8f293c"/><stop offset="1" stop-color="#5f273a"/></linearGradient>
-  <linearGradient id="veil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d8bc" stop-opacity=".9"/><stop offset="1" stop-color="#c87972" stop-opacity=".75"/></linearGradient>
-  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c88960"/><stop offset="1" stop-color="#a96547"/></linearGradient>
- </defs>
- <ellipse cx="276" cy="398" rx="190" ry="15" fill="#b79d78" opacity=".18"/>
- <!-- groom silhouette and sherwani -->
- <g class="groom-figure">
-  <path d="M115 388Q119 337 126 283L139 211Q155 187 190 188Q225 189 239 213L251 389Z" fill="url(#groomCoat)" stroke="#b08b53" stroke-width="2"/>
-  <path d="M157 205L186 248L216 205L229 388H142Z" fill="#fff9e9" stroke="#c7a66e" stroke-width="1.5"/>
-  <path d="M185 248L200 269L215 248L222 389H168Z" fill="#d4b16e"/>
-  <path d="M132 265Q165 295 235 265" fill="none" stroke="#b08b53" stroke-width="2"/>
-  <path d="M152 224L140 276M221 224L236 276" stroke="#d8bd82" stroke-width="3"/>
-  <path d="M163 255L178 269M207 255L192 269" stroke="#a47d49" stroke-width="1.6"/>
-  <path d="M176 270L184 283L193 270" fill="none" stroke="#9b7442" stroke-width="2"/>
-  <circle cx="184" cy="294" r="3" fill="#9c7744"/><circle cx="184" cy="317" r="3" fill="#9c7744"/><circle cx="184" cy="340" r="3" fill="#9c7744"/>
-  <path d="M132 388L128 416Q151 423 174 416L174 389M199 389L199 416Q221 423 244 416L238 388" fill="#f1dfbd" stroke="#b08b53" stroke-width="2"/>
-  <path d="M125 416Q147 426 174 416L177 424H123ZM198 416Q222 426 246 416L249 424H197Z" fill="#493c36"/>
-  <!-- arms and hand -->
-  <path d="M133 222Q111 242 111 293L144 312L155 286L151 249" fill="url(#groomCoat)" stroke="#b08b53" stroke-width="2"/>
-  <path d="M234 222Q255 245 248 281L222 304L209 284L215 247" fill="url(#groomCoat)" stroke="#b08b53" stroke-width="2"/>
-  <path d="M145 299Q164 311 182 314" stroke="url(#skin)" stroke-width="12" stroke-linecap="round"/>
-  <path d="M212 294Q200 308 184 314" stroke="url(#skin)" stroke-width="12" stroke-linecap="round"/>
-  <path d="M148 315Q166 329 185 319Q197 314 211 307" fill="none" stroke="#bd825d" stroke-width="8" stroke-linecap="round"/>
-  <!-- neck/head -->
-  <path d="M166 177L164 202Q183 218 204 199L201 176Z" fill="url(#skin)"/>
-  <ellipse cx="184" cy="146" rx="34" ry="43" fill="url(#skin)"/>
-  <path d="M151 143Q150 100 184 99Q219 101 218 144Q199 127 166 130Z" fill="#332a26"/>
-  <path d="M149 117Q166 78 210 92Q227 100 219 125Q196 109 150 127Z" fill="#e8d4a8" stroke="#b18c51" stroke-width="2"/>
-  <path d="M155 110Q184 88 218 108L223 119Q188 108 151 129Z" fill="#b58b51"/>
-  <path d="M181 84L190 69L201 85L195 102H180Z" fill="#c7a45f" stroke="#9d7947"/>
-  <circle cx="180" cy="147" r="3" fill="#342621"/><circle cx="204" cy="147" r="3" fill="#342621"/>
-  <path d="M182 167Q192 174 202 165" fill="none" stroke="#633c31" stroke-width="2" stroke-linecap="round"/>
-  <path d="M183 139L185 157" stroke="#87503e" stroke-width="1.5"/>
-  <path d="M180 132Q184 126 190 132" fill="none" stroke="#9c3e43" stroke-width="3"/>
-  <path d="M148 182Q184 208 218 182" fill="none" stroke="#c29a5c" stroke-width="3"/>
-  <path d="M166 189L184 217L203 189" fill="none" stroke="#d1ae6f" stroke-width="2"/>
- </g>
- <!-- bride skirt, blouse, veil -->
- <g class="bride-figure">
-  <path d="M300 385Q298 313 314 265Q327 236 364 230Q403 233 419 268Q434 321 444 385Q376 410 300 385Z" fill="url(#brideSkirt)" stroke="#9d644d" stroke-width="2"/>
-  <path d="M305 360Q375 385 438 360L444 385Q375 415 300 385Z" fill="#7f2839"/>
-  <path d="M314 329Q374 353 430 329M309 352Q375 380 436 352" fill="none" stroke="#e0b86e" stroke-width="3"/>
-  <path d="M323 286Q375 312 423 286" fill="none" stroke="#eacb85" stroke-width="2"/>
-  <path d="M330 244Q344 224 364 225Q390 225 408 248L397 289Q365 303 335 286Z" fill="#c54a52" stroke="#9c3542" stroke-width="2"/>
-  <path d="M329 251Q300 202 324 141Q342 91 385 104Q429 114 438 163Q446 206 416 250Q399 211 375 195Q354 217 329 251Z" fill="url(#veil)" stroke="#d2a36f" stroke-width="2"/>
-  <path d="M324 154Q350 104 395 123Q422 133 433 179" fill="none" stroke="#f8dfb7" stroke-width="4" opacity=".8"/>
-  <path d="M322 249Q371 274 418 248" fill="none" stroke="#e7bf79" stroke-width="3"/>
-  <path d="M343 239L348 263M393 238L389 263" stroke="#e8c47c" stroke-width="2"/>
-  <!-- head and hair -->
-  <ellipse cx="372" cy="157" rx="32" ry="40" fill="url(#skin)"/>
-  <path d="M341 155Q333 113 366 109Q402 103 408 144Q393 131 380 128Q357 130 341 155Z" fill="#342622"/>
-  <path d="M339 147Q345 108 376 107Q411 111 408 152" fill="none" stroke="#d4a36e" stroke-width="2"/>
-  <circle cx="359" cy="157" r="2.8" fill="#30231f"/><circle cx="384" cy="157" r="2.8" fill="#30231f"/>
-  <path d="M360 174Q373 182 385 173" fill="none" stroke="#713d34" stroke-width="2" stroke-linecap="round"/>
-  <path d="M369 143Q373 137 378 143" fill="none" stroke="#9d3b45" stroke-width="3"/>
-  <!-- jewellery -->
-  <path d="M349 144Q372 120 396 145" fill="none" stroke="#e6c16e" stroke-width="3"/>
-  <path d="M372 111V129" stroke="#e4c16f" stroke-width="2"/><circle cx="372" cy="132" r="5" fill="#d8b268"/>
-  <path d="M344 176Q372 197 400 176" fill="none" stroke="#e6c16e" stroke-width="3"/>
-  <circle cx="350" cy="183" r="4" fill="#e6c16e"/><circle cx="394" cy="183" r="4" fill="#e6c16e"/>
-  <path d="M354 201Q371 218 391 200" fill="none" stroke="#e6c16e" stroke-width="2"/>
-  <path d="M369 217L373 230L377 217" fill="#e4bf72"/>
-  <!-- dupatta details and hand -->
-  <path d="M405 180Q432 214 418 278" fill="none" stroke="#f0d3a0" stroke-width="3"/>
-  <path d="M421 277Q412 291 398 297" stroke="#b87958" stroke-width="9" stroke-linecap="round"/>
-  <path d="M335 282Q321 297 309 303" stroke="#b87958" stroke-width="9" stroke-linecap="round"/>
-  <path d="M311 303Q307 313 319 316" stroke="#b87958" stroke-width="7" stroke-linecap="round"/>
-  <!-- lehenga ornament motif -->
-  <g fill="#eac77d" opacity=".9">
-   <path d="M340 315l5 8 5-8-5-5Z"/><path d="M370 325l5 8 5-8-5-5Z"/><path d="M400 315l5 8 5-8-5-5Z"/>
-   <circle cx="354" cy="348" r="2.5"/><circle cx="390" cy="350" r="2.5"/><circle cx="420" cy="343" r="2.5"/>
-  </g>
-  <path d="M307 385Q375 408 441 385" stroke="#e7bf78" stroke-width="5" fill="none"/>
- </g>
-</svg>
-<span class="art-caption">a beautiful beginning</span><span class="art-spark spark-one">✧</span><span class="art-spark spark-two">✧</span></div><p class="hero-subtitle" id="heroDate">SUNDAY, 7 FEBRUARY 2027</p><div class="hero-details"><span id="heroLocation">ROYAL RETREAT · SAMBALPUR</span><i></i><span id="heroDay">7 FEBRUARY 2027</span></div><a class="text-link reveal" href="#story">SCROLL TO EXPLORE <span>↓</span></a><div class="scroll-cue"><span></span></div></section>
+<section class="hero section-shell" id="home">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <div class="eyebrow reveal" id="welcomeEyebrow">WELCOME TO THE WEDDING OF</div>
+      <p class="script-intro reveal" id="flowWelcome">Your presence is joyfully requested</p>
+      <h1 class="hero-title reveal"><span id="groomName">CHINMAYA</span><span class="ampersand">and</span><span id="brideName">SEEMA</span></h1>
+      <div class="hero-rule reveal"><span></span><b>✦</b><span></span></div>
+      <p class="hero-subtitle" id="heroDate">SUNDAY, 7 FEBRUARY 2027</p>
+      <div class="hero-details"><span id="heroLocation">ROYAL RETREAT · SAMBALPUR</span><i></i><span id="heroDay">7 FEBRUARY 2027</span></div>
+      <a class="text-link reveal" href="#story">DISCOVER THE CELEBRATION <span>↓</span></a>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-art">
+        <div class="hero-art-light"></div>
+        <div class="hero-art-arch" aria-hidden="true"></div>
+        <img class="couple-illustration" src="assets/chinmaya-seema-couple.webp" alt="Illustrated Indian bride in a ruby-red lehenga and groom in an ivory embroidered sherwani" decoding="async" fetchpriority="high">
+        <div class="hero-art-caption">a beautiful beginning</div>
+        <span class="hero-art-spark spark-one">✧</span><span class="hero-art-spark spark-two">✧</span>
+      </div>
+      <div class="hero-art-caption-small">07 <span>—</span> 02 <span>—</span> 2027</div>
+    </div>
+  </div>
+  <div class="hero-footerline"><span>ROYAL RETREAT · AINTHAPALI</span><i></i><span>SAMBALPUR · ODISHA</span></div>
+</section>
 <section class="story section-shell" id="story"><div class="section-kicker">WITH THE BLESSINGS OF OUR FAMILIES</div><h2 class="section-heading">A day of love, <em>a lifetime of togetherness.</em></h2><p class="story-copy" id="storyCopy">We cordially invite you and your family to join us in celebrating the wedding of our beloved children.</p><div class="invitation-detail reveal"><h3 id="detailGroom">CHINMAYA</h3><span class="detail-with">and</span><h3 id="detailBride">SEEMA</h3><div class="detail-divider"><span>✦</span></div><p id="brideFamilyLine">Youngest daughter of Smt. Baidehi Bagh and Sri. Dhirendra Bagh of Deulmunda, Dist.: Subarnapur.</p><p class="invite-date-line">To be solemnized on <strong>7th February 2027, Sunday</strong><br>at <strong>Royal Retreat, Sambalpur, Ainthapali</strong><br>(Near Bhalupali Chowk) as per the programme.</p></div><div class="photo-placeholder" id="couplePhoto"><span class="photo-mark">✦</span><span>YOUR WEDDING PHOTOGRAPHS</span><small>Couple photographs will be added here</small></div><p class="family-blessing">“We would be delighted to have your gracious presence and blessings on this special occasion.”</p></section>
 <section class="countdown-section section-shell" id="countdown"><div class="section-kicker">THE CELEBRATION DRAWS NEAR</div><h2 class="section-heading">Until we begin <em>forever.</em></h2><div class="countdown-grid" aria-live="polite"><div><strong id="days">000</strong><span>DAYS</span></div><b>:</b><div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="seconds">00</strong><span>SECONDS</span></div></div><p class="countdown-note" id="countdownMessage">A day filled with love, laughter and memories awaits.</p><div class="countdown-flourish">— ✧ —</div></section>
 <section class="programme section-shell" id="programme"><div class="section-kicker">FIVE DAYS OF FAMILY & CELEBRATION</div><h2 class="section-heading">The wedding <em>programme.</em></h2><p class="section-intro">Every ritual, every gathering, every moment — made more special with you.</p><div class="timeline" id="eventTimeline"></div></section>
