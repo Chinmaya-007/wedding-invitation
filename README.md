@@ -38,3 +38,7 @@ This edition adds a velvet-curtain reveal, a cascading rose-petal entrance, and 
 
 ### Publish an update
 Upload the contents of this folder (including `assets/`) to the root of your existing GitHub repository and commit the changes. GitHub Pages will redeploy automatically.
+
+
+## Aurora / Architectural Reveal edition
+The previous curtain and falling-petal entrance has been removed. The new opening uses a deep forest-ink cinematic backdrop, a fine architectural arch that draws itself in stages, slowly appearing monogram and names, then a delayed family-side choice. On entry, subtle champagne light particles rise as the invitation transitions into the warm ivory site. No curtain, no flower/petal animation.

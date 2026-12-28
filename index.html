@@ -9,22 +9,38 @@
 </head>
 <body class="is-locked">
 <div class="opening-screen" id="openingScreen">
-  <div class="curtain-stage" aria-hidden="true">
-    <div class="curtain-rail"></div>
-    <div class="curtain-panel curtain-left"><span class="curtain-fold"></span><span class="curtain-tassel">✦</span></div>
-    <div class="curtain-panel curtain-right"><span class="curtain-fold"></span><span class="curtain-tassel">✦</span></div>
-    <div class="curtain-valance"><span>✧</span><i></i><span>✧</span></div>
+  <div class="opening-cosmos" aria-hidden="true">
+    <div class="cosmos-glow"></div><div class="cosmos-grid"></div>
+    <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+    <svg class="ceremony-arch" viewBox="0 0 520 620" fill="none" aria-hidden="true">
+      <path class="arch-line arch-back" d="M42 590V260C42 132 139 34 260 34s218 98 218 226v330"/>
+      <path class="arch-line arch-front" d="M66 590V266C66 151 151 58 260 58s194 93 194 208v324"/>
+      <path class="arch-line arch-detail" d="M92 590V270C92 166 166 84 260 84s168 82 168 186v320"/>
+      <path class="arch-line arch-base" d="M20 590H500M65 574H455"/>
+      <path class="arch-line arch-diamond" d="M260 16l13 18-13 18-13-18 13-18Z"/>
+      <path class="arch-line arch-diamond" d="M260 104l7 10-7 10-7-10 7-10Z"/>
+      <path class="arch-line arch-side" d="M42 320l-18 18 18 18M478 320l18 18-18 18"/>
+    </svg>
+    <div class="light-specks" id="lightSpecks"></div>
   </div>
-
-  <div class="opening-noise"></div><div class="opening-aura"></div>
-  <div class="portal-frame"><div class="portal-ring ring-a"></div><div class="portal-ring ring-b"></div><div class="portal-ring ring-c"></div>
-    <svg class="mandala" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="petal" d="M200 38 C166 86 166 114 200 145 C234 114 234 86 200 38Z"/></defs><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="200" cy="200" r="58"/><circle cx="200" cy="200" r="82"/><circle cx="200" cy="200" r="112"/><circle cx="200" cy="200" r="145"/><circle cx="200" cy="200" r="176"/><g id="petals"><use href="#petal"/><use href="#petal" transform="rotate(15 200 200)"/><use href="#petal" transform="rotate(30 200 200)"/><use href="#petal" transform="rotate(45 200 200)"/><use href="#petal" transform="rotate(60 200 200)"/><use href="#petal" transform="rotate(75 200 200)"/><use href="#petal" transform="rotate(90 200 200)"/><use href="#petal" transform="rotate(105 200 200)"/><use href="#petal" transform="rotate(120 200 200)"/><use href="#petal" transform="rotate(135 200 200)"/><use href="#petal" transform="rotate(150 200 200)"/><use href="#petal" transform="rotate(165 200 200)"/><use href="#petal" transform="rotate(180 200 200)"/><use href="#petal" transform="rotate(195 200 200)"/><use href="#petal" transform="rotate(210 200 200)"/><use href="#petal" transform="rotate(225 200 200)"/><use href="#petal" transform="rotate(240 200 200)"/><use href="#petal" transform="rotate(255 200 200)"/><use href="#petal" transform="rotate(270 200 200)"/><use href="#petal" transform="rotate(285 200 200)"/><use href="#petal" transform="rotate(300 200 200)"/><use href="#petal" transform="rotate(315 200 200)"/><use href="#petal" transform="rotate(330 200 200)"/><use href="#petal" transform="rotate(345 200 200)"/></g></g></svg>
-    <div class="portal-copy"><div class="portal-topline">A CELEBRATION OF LOVE · FAMILY · FOREVER</div><div class="portal-flower">✳</div><p class="portal-pretitle">Together with our families</p><h1>Chinmaya <i>&</i><br>Seema</h1><div class="portal-rule"><span></span>✦<span></span></div><p class="portal-date">07 · 02 · 2027 <b>—</b> SAMBALPUR</p><p class="portal-instruction">CHOOSE YOUR INVITATION</p>
-      <div class="flow-choices"><button class="flow-choice" data-flow="groom"><span class="choice-index">01</span><span class="choice-name">Groom's side</span><span class="choice-sub">ENTER THE CELEBRATION</span><span class="choice-arrow">↗</span></button><button class="flow-choice" data-flow="bride"><span class="choice-index">02</span><span class="choice-name">Bride's side</span><span class="choice-sub">ENTER THE CELEBRATION</span><span class="choice-arrow">↗</span></button></div>
+  <div class="opening-content">
+    <div class="opening-overline"><span></span> AN INVITATION TO CELEBRATE <span></span></div>
+    <div class="opening-monogram" aria-hidden="true"><span>C</span><i>&</i><span>S</span></div>
+    <p class="portal-pretitle">Together with our families</p>
+    <h1 class="opening-names">Chinmaya <em>&</em> Seema</h1>
+    <div class="opening-separator"><span></span><b>✦</b><span></span></div>
+    <p class="opening-date">07 FEBRUARY 2027 <i>·</i> SAMBALPUR</p>
+    <p class="opening-prompt">KINDLY ENTER THROUGH YOUR INVITATION</p>
+    <div class="flow-choices">
+      <button class="flow-choice" data-flow="groom"><span class="choice-index">01 /</span><span class="choice-name">Groom's family</span><span class="choice-sub">A WELCOME FROM THE SAHOO FAMILY</span><span class="choice-arrow">↗</span></button>
+      <button class="flow-choice" data-flow="bride"><span class="choice-index">02 /</span><span class="choice-name">Bride's family</span><span class="choice-sub">A WELCOME FROM THE BAGH FAMILY</span><span class="choice-arrow">↗</span></button>
     </div>
-  </div><div class="opening-bottom">ROYAL RETREAT · AINTHAPALI · ODISHA</div>
+    <div class="opening-footnote">ROYAL RETREAT <span>—</span> AINTHAPALI <span>—</span> ODISHA</div>
+  </div>
+  <div class="opening-grain" aria-hidden="true"></div>
 </div>
-<div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+<div class="particle-field" id="particleField" aria-hidden="true"></div>
+
 <div class="ambient-grain" aria-hidden="true"></div><div class="page-frame"><div class="scroll-progress" id="scrollProgress"></div>
 <header class="site-header"><a class="monogram" href="#home" aria-label="Back to top" id="monogram">C <span>✦</span> S</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="site-nav" id="siteNav"><a href="#story">The invitation</a><a href="#countdown">Countdown</a><a href="#programme">Programme</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></nav></header>
 <main>

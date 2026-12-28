@@ -46,20 +46,20 @@
 
   // Two distinct entry journeys: each side gets its own welcome context and RSVP recipient label.
   const opening = $("openingScreen");
-  const petalLayer = $("petalLayer");
-  const releasePetals = () => {
-    if (!petalLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const count = window.innerWidth < 600 ? 24 : 42;
+  const particleField = $("particleField");
+  const releaseParticles = () => {
+    if (!particleField || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const count = window.innerWidth < 600 ? 22 : 38;
     for (let i = 0; i < count; i++) {
-      const petal = document.createElement("span");
-      petal.className = "falling-petal";
-      petal.style.setProperty("--x", `${Math.random() * 100}%`);
-      petal.style.setProperty("--size", `${7 + Math.random() * 12}px`);
-      petal.style.setProperty("--duration", `${4.2 + Math.random() * 3.2}s`);
-      petal.style.setProperty("--delay", `${Math.random() * 1.15}s`);
-      petal.style.setProperty("--sway", `${Math.round(Math.random() * 150 - 75)}px`);
-      petalLayer.appendChild(petal);
-      window.setTimeout(() => petal.remove(), 8500);
+      const dot = document.createElement("i");
+      dot.className = "celebration-particle";
+      dot.style.setProperty("--x", `${Math.random() * 100}%`);
+      dot.style.setProperty("--drift", `${Math.round(Math.random() * 180 - 90)}px`);
+      dot.style.setProperty("--size", `${2 + Math.random() * 3}px`);
+      dot.style.setProperty("--duration", `${2.8 + Math.random() * 2.8}s`);
+      dot.style.setProperty("--delay", `${Math.random() * .8}s`);
+      particleField.appendChild(dot);
+      window.setTimeout(() => dot.remove(), 6500);
     }
   };
 
@@ -71,9 +71,9 @@
     const flowMessage = `Hello ${c.whatsappFamilyLabel}, we are delighted to confirm that we will be attending the wedding of ${groom} and ${bride}. Looking forward to celebrating with you!`;
     if (typeof phone !== "undefined" && phone.length >= 10 && typeof yes !== "undefined") yes.href = `https://wa.me/${phone}?text=${encodeURIComponent(flowMessage)}`;
     opening.classList.add("opening-screen--away");
-    releasePetals();
+    releaseParticles();
     document.body.classList.remove("is-locked");
-    window.setTimeout(() => opening.remove(), 2250);
+    window.setTimeout(() => opening.remove(), 1650);
   };
   document.querySelectorAll(".flow-choice").forEach((button) => {
     button.addEventListener("click", () => enterSite(button.dataset.flow));
