@@ -1,56 +1,47 @@
-# Wedding Invitation Website
+# Chinmaya & Seema — Wedding Invitation Website
 
-A lightweight, mobile-first digital wedding invitation built with plain HTML, CSS and JavaScript. It is designed to publish directly with GitHub Pages; no build tools, framework installation or backend are required.
+A lightweight, mobile-first wedding invitation website built with plain HTML, CSS and JavaScript. It is ready for GitHub Pages.
 
-## Preview locally
+## Included
+- Cinematic invitation-opening screen and animated page entrance
+- Refined ivory invitation design inspired by the supplied printed invitation
+- Couple illustration cropped from page 2 of the supplied invitation PDF
+- Scroll reveals, subtle ornamental motion, animated countdown and scroll progress
+- Wedding programme for 5–8 February 2027
+- Royal Retreat venue details and Google Maps embed/link
+- WhatsApp RSVP links
+- Playful RSVP decline button that moves away when approached
+- Responsive navigation and reduced-motion support
 
-Open `index.html` in a browser. For the most reliable local preview, run a simple static server from this folder:
+## Wedding details loaded from the supplied invitation
+- Groom: Ayushman Chinmaya
+- Bride: Ayushmati Seema
+- Wedding: Sunday, 7 February 2027
+- Venue: Royal Retreat, Sambalpur, Ainthapali (near Bhalupali Chowk)
+- 5 February: Matkore, Dev Pujan & Mandapchadan
+- 6 February: Haldi Lepan
+- 7 February: Barat Gaman at 3:00 PM; Vivah Panigrahan from 8:00 PM to 11:00 PM
+- 8 February: Barabadhu Pratya Bartan in the morning; Reception from 8:00 PM onwards
+- Bride's family: Smt. Baidehi Bagh and Sri. Dhirendra Bagh of Deulmunda, Dist.: Subarnapur
+- Warm regards: Smt. Parbati Sahoo and Sri. Jayanarayan Sahoo
+- With best wishes from: The Sahoo Family and Relatives
 
-```bash
-python -m http.server 8000
-```
+The printed invitation does not specify a separate venue for every function, so only Royal Retreat is shown as a confirmed venue. Other function venues have not been invented.
 
-Then visit `http://localhost:8000`.
+## Before publishing
+Open `config.js` and replace `whatsappNumber` with the family's WhatsApp number including country code and digits only (India: `91` followed by the number). Add couple and venue photographs to `assets/`, then set their paths in `config.js`.
 
-## Add your wedding details
+The countdown targets 8:00 PM India Standard Time on 7 February 2027, matching the printed Vivah Panigrahan programme.
 
-Edit **`config.js`**. This is the single source of wedding content:
-
-- Couple names, family name, date and location
-- Countdown date and time (`YYYY-MM-DDTHH:MM:SS`, interpreted in each visitor's local timezone)
-- Wedding functions and their venue IDs
-- Venue names, addresses, Google Maps search links and optional photographs
-- Family WhatsApp number (country code + number, digits only)
-
-The starter values are illustrative placeholders. Replace them before sharing the website publicly. The event list is automatically sorted by date. Each event's `venueId` should match an `id` in the `venues` array.
-
-### Add photographs
-
-1. Copy image files into the `assets/` folder.
-2. Set `couplePhoto: "assets/couple.jpg"` for the main couple photo.
-3. Set a venue's `photo: "assets/venue.jpg"` for its venue photograph.
-4. Use compressed JPG or WebP images for faster mobile loading.
-
-If a photo field is empty, a tasteful placeholder remains visible.
-
-### WhatsApp RSVP
-
-Set `whatsappNumber` to the family number with country code and digits only, for example `91` followed by the 10-digit Indian mobile number. The two RSVP links generate separate pre-filled messages. No form data is collected or stored.
+## Run locally
+Open `index.html` in a browser. For the best local preview, use VS Code's Live Server extension.
 
 ## Publish with GitHub Pages
-
-1. Create a new repository on GitHub (for example, `wedding-invitation`).
-2. Upload **all files and the `assets` folder** from this project to the repository's root. Keep `index.html`, `config.js`, `app.js` and `styles.css` at the root level.
-3. In the repository, open **Settings → Pages**.
+1. Create a public repository named `wedding-invitation`.
+2. Upload the contents of this folder (not the outer folder) to the repository root.
+3. Open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then click **Save**.
-6. Wait for the Pages deployment to finish. Your site will be available at `https://YOUR-USERNAME.github.io/wedding-invitation/` (the exact URL appears in Settings → Pages).
+5. Select branch `main` and folder `/ (root)`, then save.
+6. Wait for GitHub Pages to publish the site.
 
-Whenever you update `config.js` or replace photos and push the changes to `main`, GitHub Pages republishes the site automatically.
-
-## Notes
-
-- Google Maps embeds and map links require an internet connection and use Google Maps' public URL/embed interface; no API key is required for this starter implementation.
-- Google Fonts are loaded online. If unavailable, elegant system serif/sans-serif fallbacks are used.
-- The countdown uses the visitor's local browser time. For guests across time zones, set the countdown to the intended local wedding time and confirm the display behavior you prefer before launch.
-- This is a static website. It does not include guest tracking, a database, analytics or a private RSVP dashboard.
+Your URL will be `https://YOUR-USERNAME.github.io/wedding-invitation/`.

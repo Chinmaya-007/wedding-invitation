@@ -4,62 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f0">
-  <meta name="description" content="A wedding invitation. Join us as we celebrate love, family and a new beginning.">
-  <title>Wedding Invitation</title>
+  <meta name="description" content="Chinmaya and Seema invite you to celebrate their wedding, 7 February 2027, in Sambalpur.">
+  <title>Chinmaya & Seema — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="opening-screen" id="openingScreen" aria-label="Wedding invitation opening">
+    <div class="opening-frame">
+      <div class="opening-ornament">❧</div>
+      <p class="opening-kicker">A CELEBRATION OF LOVE & FAMILY</p>
+      <h1>Chinmaya <span>&</span> Seema</h1>
+      <p class="opening-date">7 FEBRUARY 2027 · SAMBALPUR</p>
+      <button class="open-invitation" id="openInvitation">OPEN THE INVITATION <span>↗</span></button>
+    </div>
+  </div>
+  <div class="ambient-grain" aria-hidden="true"></div>
   <div class="page-frame">
+    <div class="scroll-progress" id="scrollProgress"></div>
     <header class="site-header">
-      <a class="monogram" href="#home" aria-label="Back to top" id="monogram">A <span>✦</span> B</a>
+      <a class="monogram" href="#home" aria-label="Back to top" id="monogram">C <span>✦</span> S</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-        <a href="#story">Our celebration</a><a href="#countdown">Countdown</a><a href="#programme">Programme</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
+        <a href="#story">The invitation</a><a href="#countdown">Countdown</a><a href="#programme">Programme</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
       </nav>
     </header>
 
     <main>
       <section class="hero section-shell" id="home">
-        <div class="eyebrow reveal" id="welcomeEyebrow">WITH THE BLESSINGS OF OUR FAMILIES</div>
-        <p class="script-intro reveal">Together with our families</p>
-        <h1 class="hero-title reveal"><span id="groomName">Groom Name</span><span class="ampersand">&amp;</span><span id="brideName">Bride Name</span></h1>
-        <p class="hero-subtitle reveal" id="heroDate">INVITE YOU TO CELEBRATE THEIR WEDDING</p>
-        <div class="hero-art reveal" aria-label="Decorative wedding couple illustration">
+        <div class="hero-decoration hero-decoration-left" aria-hidden="true">✳</div>
+        <div class="hero-decoration hero-decoration-right" aria-hidden="true">✳</div>
+        <div class="eyebrow reveal" id="welcomeEyebrow">WELCOME TO THE WEDDING OF</div>
+        <p class="script-intro reveal">Your presence is joyfully requested</p>
+        <h1 class="hero-title reveal"><span id="groomName">CHINMAYA</span><span class="ampersand">and</span><span id="brideName">SEEMA</span></h1>
+        <div class="hero-rule reveal"></div>
+        <div class="hero-art reveal" aria-label="Bride and groom illustration">
           <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-          <svg viewBox="0 0 440 310" role="img" aria-label="Minimal line illustration of a bride and groom" class="couple-illustration">
-            <path d="M117 273c7-51 25-91 54-111 17-12 39-14 55-2 17 12 24 37 27 113" class="line soft"/>
-            <path d="M158 164c-3-27 5-49 25-61 18-11 43-5 54 12 10 16 9 36-1 53" class="line"/>
-            <path d="M166 133c-5-24 7-49 28-58 22-9 45 3 52 23 5 15 0 33-10 44" class="line"/>
-            <path d="M152 170c-10 34-17 71-19 103m78-107c17 32 27 67 31 107" class="line soft"/>
-            <path d="M257 273c4-46 16-85 37-111 15-19 37-27 57-19 19 8 28 29 28 53v77" class="line soft"/>
-            <path d="M284 153c-6-24 1-48 20-59 19-11 43-5 54 12 11 17 10 39-2 55" class="line"/>
-            <path d="M279 131c-3-27 13-48 35-53 23-5 42 10 47 32" class="line"/>
-            <path d="M292 165c-8 23-13 43-14 66m67-75c15 28 22 65 22 117" class="line soft"/>
-            <path d="M202 185c18 14 39 14 57 0m-65 87h184" class="line soft"/>
-            <path d="M214 190c8 7 17 10 26 10m63-10c8 7 17 10 26 10" class="line"/>
-            <path d="M218 73c-18-26-42-27-53-10m142-7c16-22 41-21 53-4" class="line soft"/>
-            <path d="M75 92c8-13 19-18 33-15m251 2c13-5 25-2 34 9" class="line soft"/>
-            <path d="M93 247c-10-10-10-22 0-31 10 9 10 21 0 31zm267-16c-8-10-7-20 4-28 8 10 7 20-4 28z" class="line soft"/>
-          </svg>
+          <img class="couple-illustration" src="assets/couple-illustration.png" alt="Line illustration of an Indian bride and groom">
           <span class="art-caption">a beautiful beginning</span>
+          <span class="art-spark spark-one">✧</span><span class="art-spark spark-two">✧</span>
         </div>
-        <div class="hero-details reveal"><span id="heroLocation">Wedding Venue · City</span><i></i><span id="heroDay">DD · MM · YYYY</span></div>
+        <p class="hero-subtitle" id="heroDate">SUNDAY, 7 FEBRUARY 2027</p>
+        <div class="hero-details"><span id="heroLocation">ROYAL RETREAT · SAMBALPUR</span><i></i><span id="heroDay">7 FEBRUARY 2027</span></div>
         <a class="text-link reveal" href="#story">SCROLL TO EXPLORE <span>↓</span></a>
+        <div class="scroll-cue" aria-hidden="true"><span></span></div>
       </section>
 
       <section class="story section-shell" id="story">
-        <div class="section-kicker">A NEW CHAPTER</div>
-        <h2 class="section-heading">Two hearts, <em>one journey.</em></h2>
-        <p class="story-copy">With joyful hearts and the love of our families, we invite you to join us as we begin a beautiful new chapter together. Your presence will make our celebration truly special.</p>
-        <div class="photo-placeholder" id="couplePhoto"><span class="photo-mark">✦</span><span>YOUR FAVOURITE PHOTO TO GO HERE</span><small>Replace with a couple photograph</small></div>
+        <div class="section-kicker">WITH THE BLESSINGS OF OUR FAMILIES</div>
+        <h2 class="section-heading">A day of love, <em>a lifetime of togetherness.</em></h2>
+        <p class="story-copy" id="storyCopy">We cordially invite you and your family to join us in celebrating the wedding of our beloved children.</p>
+        <div class="invitation-detail reveal">
+          <span class="detail-overline" id="groomHonorific">AYUSHMAN</span>
+          <h3 id="detailGroom">CHINMAYA</h3>
+          <span class="detail-with">with</span>
+          <span class="detail-overline" id="brideHonorific">AYUSHMATI</span>
+          <h3 id="detailBride">SEEMA</h3>
+          <div class="detail-divider"><span>✦</span></div>
+          <p id="brideFamilyLine">Youngest daughter of Smt. Baidehi Bagh and Sri. Dhirendra Bagh of Deulmunda, Dist.: Subarnapur.</p>
+          <p class="invite-date-line">To be solemnized on <strong>7th February 2027, Sunday</strong><br>at <strong>Royal Retreat, Sambalpur, Ainthapali</strong><br>(Near Bhalupali Chowk) as per the programme.</p>
+        </div>
+        <div class="photo-placeholder" id="couplePhoto"><span class="photo-mark">✦</span><span>YOUR WEDDING PHOTOGRAPHS</span><small>Couple photographs can be added here</small></div>
+        <p class="family-blessing">“We would be delighted to have your gracious presence and blessings on this special occasion.”</p>
       </section>
 
       <section class="countdown-section section-shell" id="countdown">
-        <div class="section-kicker">THE BIG DAY IS APPROACHING</div>
-        <h2 class="section-heading">Counting down to <em>forever.</em></h2>
+        <div class="section-kicker">THE CELEBRATION DRAWS NEAR</div>
+        <h2 class="section-heading">Until we begin <em>forever.</em></h2>
         <div class="countdown-grid" aria-live="polite">
           <div><strong id="days">000</strong><span>DAYS</span></div><b class="count-separator">:</b>
           <div><strong id="hours">00</strong><span>HOURS</span></div><b class="count-separator">:</b>
@@ -67,37 +80,51 @@
           <div><strong id="seconds">00</strong><span>SECONDS</span></div>
         </div>
         <p class="countdown-note" id="countdownMessage">A day filled with love, laughter and memories awaits.</p>
+        <div class="countdown-flourish" aria-hidden="true">— ✧ —</div>
       </section>
 
       <section class="programme section-shell" id="programme">
-        <div class="section-kicker">SAVE THE MOMENTS</div>
+        <div class="section-kicker">FIVE DAYS OF FAMILY & CELEBRATION</div>
         <h2 class="section-heading">The wedding <em>programme.</em></h2>
-        <p class="section-intro">A few beautiful moments, shared with the people we love.</p>
+        <p class="section-intro">Every ritual, every gathering, every moment — made more special with you.</p>
         <div class="timeline" id="eventTimeline"></div>
       </section>
 
       <section class="venue-section section-shell" id="venue">
-        <div class="section-kicker">WE CAN'T WAIT TO WELCOME YOU</div>
-        <h2 class="section-heading">The place <em>we'll meet.</em></h2>
+        <div class="section-kicker">WE LOOK FORWARD TO WELCOMING YOU</div>
+        <h2 class="section-heading">Meet us at <em>Sambalpur.</em></h2>
         <div class="venue-grid" id="venueList"></div>
+      </section>
+
+      <section class="family-section section-shell">
+        <div class="section-kicker">WITH WARM REGARDS</div>
+        <div class="family-flourish">❧</div>
+        <h2 class="section-heading">The Sahoo <em>family.</em></h2>
+        <div class="family-names" id="familyRegards"><span>Smt. Parbati Sahoo</span><span>Sri. Jayanarayan Sahoo</span></div>
+        <p class="family-relatives">THE SAHOO FAMILY AND RELATIVES</p>
       </section>
 
       <section class="rsvp-section section-shell" id="rsvp">
         <div class="section-kicker">KINDLY REPLY</div>
         <h2 class="section-heading">Will you <em>join us?</em></h2>
-        <p class="rsvp-copy">Your presence is the greatest gift. Please let us know if you can celebrate with us.</p>
-        <div class="rsvp-actions"><a class="button button-dark" id="rsvpYes" href="#">YES, WE'RE COMING <span>↗</span></a><a class="button button-light" id="rsvpNo" href="#">SORRY, WE CAN'T ATTEND <span>↗</span></a></div>
+        <p class="rsvp-copy">Your presence is the greatest gift. Please let our family know if you can celebrate with us.</p>
+        <div class="rsvp-actions" id="rsvpActions">
+          <a class="button button-dark" id="rsvpYes" href="#">YES, WE'RE COMING <span>↗</span></a>
+          <a class="button button-light" id="rsvpNo" href="#">SORRY, CAN'T ATTEND <span>↗</span></a>
+        </div>
+        <p class="rsvp-whisper" id="rsvpWhisper">We hope to celebrate together. ♡</p>
       </section>
 
       <section class="closing section-shell">
         <div class="closing-flourish">❧</div>
         <p class="script-intro">With love &amp; gratitude</p>
-        <h2>We look forward to<br><em>celebrating with you.</em></h2>
-        <p class="closing-family" id="familyName">THE FAMILY</p>
-        <div class="closing-date" id="closingDate">DD · MM · YYYY</div>
+        <h2>Thank you for being<br><em>part of our story.</em></h2>
+        <p class="closing-copy" id="closingMessage">Thank you for joining us on this special day. We look forward to celebrating together.</p>
+        <p class="closing-family" id="familyName">THE SAHOO FAMILY AND RELATIVES</p>
+        <div class="closing-date" id="closingDate">7 FEBRUARY 2027</div>
       </section>
     </main>
-    <footer class="site-footer"><span id="footerNames">GROOM NAME & BRIDE NAME</span><span>MADE WITH LOVE <b>♡</b></span></footer>
+    <footer class="site-footer"><span id="footerNames">CHINMAYA & SEEMA</span><span>MADE WITH LOVE <b>♡</b></span></footer>
   </div>
   <script src="config.js"></script>
   <script src="app.js"></script>
