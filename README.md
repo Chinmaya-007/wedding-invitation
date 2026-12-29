@@ -1,66 +1,61 @@
-# Chinmaya & Seema — The Wedding Folio
+# Chinmaya & Seema — The Grand Celebration
 
-A premium, mobile-first Indian wedding invitation website built with static HTML, CSS and JavaScript. It is ready for GitHub Pages.
+A mobile-first Indian wedding invitation website made with HTML, CSS and JavaScript. It is designed for GitHub Pages and does not require a build step.
 
-## Visual direction
+## Art direction
 
-The experience uses pearl ivory paper, deep claret, champagne gold and editorial Bodoni typography. The visual language is intentionally restrained: a dimensional invitation folio, beautiful couple artwork, spacious typography and precise motion — no floral clip-art, repeated circles or decorative clutter.
+This version uses a single cinematic palace-at-dusk scene as the visual anchor: carved sandstone architecture, warm lantern light, reflective marble and a blue-hour sky. A detailed, transparent couple portrait sits in the foreground. The palette is deep claret, champagne gold, warm ivory and sunset rose.
 
-## Opening sequence
+The goal is one memorable visual idea, executed consistently, rather than a collection of unrelated decoration and animation.
 
-1. The folio arrives with a perspective lift and a soft pool of light.
-2. The envelope opens: the top flap rotates back, the front folds slide away and the invitation sheet rises.
-3. A claret wax seal is revealed and fades out.
-4. The invitation heading, names, date and venue reveal in a choreographed sequence.
-5. The Groom's family and Bride's family choices appear last.
-6. Selecting a family triggers an elegant gold / ruby petal transition into the main invitation.
+## Motion design
 
-The opening can be skipped. Devices with `prefers-reduced-motion` enabled receive the fully opened invitation without the animation.
+- Full-screen palace scene arrives with a slow camera push and atmospheric light.
+- Gold dust motes drift at different speeds.
+- The couple portrait rises into the scene with depth and soft focus-to-sharp reveal.
+- Names reveal in a carefully staggered character animation.
+- Family invitation buttons arrive last, with a subtle metallic sweep.
+- Selecting a family triggers a restrained ruby/champagne petal transition and scrolls to the invitation.
+- ScrollTrigger choreographs section reveals, countdown digits, the invitation card and venue panel.
+- Function cards use a shared visual system with a distinct motif per ceremony: ritual kalash, Haldi pigment splash, Dhol, sacred fire, welcome diya and reception chandelier.
+- Motion respects `prefers-reduced-motion`; if GSAP is unavailable, essential content still displays and CSS/IntersectionObserver fallbacks are used.
 
-## Main site
+The animation uses GSAP 3.15.1 and ScrollTrigger from jsDelivr. See https://gsap.com/docs/ and https://www.npmjs.com/package/gsap.
 
-- Editorial two-column hero with generated full-length couple artwork.
-- A formal invitation section with family details.
-- Live countdown to 7 February 2027, 8:00 PM IST.
-- Programme cards with a consistent, restrained motion system. Each event has a different subtle motif treatment rather than a cartoon illustration.
-- Venue card with a direct Google Maps link.
-- Separate Groom's family and Bride's family welcome wording and RSVP messages.
-- WhatsApp RSVP confirmation once the family phone number is configured.
-- Playful decline button that moves on mouse approach, touch, click and keyboard activation.
-- Scroll-triggered reveals, progress indicator and mobile navigation.
+## Wedding information
 
-## Motion system
+All event details are configured in `config.js` and transcribed from the supplied invitation PDF. The file includes:
+- Chinmaya and Seema's names.
+- 7 February 2027 wedding date and 8:00 PM IST countdown target.
+- Ceremony dates and times.
+- Royal Retreat, Ainthapali, Sambalpur venue details.
+- Bride's family line and Sahoo family hosts.
+- WhatsApp number placeholder and photo replacement path.
 
-The site uses GSAP 3.15.1 and ScrollTrigger from jsDelivr for choreographed timelines and scroll-triggered reveals. If the CDN is unavailable, the page remains usable with a no-library fallback. Reduced-motion settings are respected. The interaction does not hijack scrolling.
+A Sangeet motif is available if the event is added later, but Sangeet is not listed in the invitation PDF, so it has not been added to the programme.
 
-GSAP documentation: https://gsap.com/docs/
+## Add photographs / update details later
 
-## Wedding configuration
-
-Edit `config.js` to update:
-- Names, wedding date and ceremony start time.
-- Programme events, timings and event motif.
-- Venue names, addresses, Maps URLs and venue photographs.
-- Family information and WhatsApp RSVP number.
-- Couple photograph path, if you later want to replace the included artwork.
-
-Current event dates and details are transcribed from the supplied invitation PDF. The printed invitation does not list a Sangeet function or separate venues for every function, so these have not been invented.
+- Replace `assets/chinmaya-seema-couple.webp` with your chosen couple portrait, keeping the same filename, or update the image path in `index.html`.
+- Add a couple photograph path in `config.js` only after editing the hero markup if you prefer a photo over the supplied artwork.
+- Add venue photos later by creating a venue image element or updating its section.
+- Put your family WhatsApp number in `config.js` using country code and digits only, e.g. `91XXXXXXXXXX`.
+- Edit names, times and confirmed function details in `config.js`.
 
 ## Publish on GitHub Pages
 
 1. Extract this ZIP.
-2. Open your existing GitHub repository.
+2. Open the existing GitHub repository.
 3. Choose **Add file → Upload files**.
-4. Upload everything inside the `wedding-invitation-site` folder (including `assets/`) into the repository root.
-5. Commit the changes.
-6. GitHub Pages will redeploy automatically; the website URL stays the same.
+4. Upload all files and folders from inside `wedding-invitation-site` into the repository root, including `assets/`, `index.html`, `styles.css`, `app.js`, `config.js` and `.nojekyll`.
+5. Click **Commit changes**.
+6. In **Settings → Pages**, make sure the source is **Deploy from a branch**, branch `main`, folder `/(root)`.
+7. Save. Your GitHub Pages URL stays the same.
 
-For local preview, open `index.html` in a modern browser or run a local static server such as VS Code Live Server.
+## Notes
 
-## Performance and accessibility
-
-- The couple artwork is stored as a compressed WebP image.
-- No build step or framework is required.
-- Animation prefers transforms and opacity.
-- Navigation and buttons are keyboard focusable.
-- The site respects `prefers-reduced-motion`.
+- The website is static; no backend or database is needed.
+- Google Maps opens the configured venue search.
+- RSVP yes opens WhatsApp once `whatsappNumber` is set.
+- The decline button evades pointer, touch, click and keyboard interaction by design.
+- The site is responsive and honours reduced-motion preferences.

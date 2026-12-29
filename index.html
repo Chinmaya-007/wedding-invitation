@@ -3,223 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6efe4">
+  <meta name="theme-color" content="#30131c">
   <meta name="description" content="Chinmaya and Seema invite you to celebrate their wedding on 7 February 2027 in Sambalpur.">
-  <title>Chinmaya &amp; Seema — A Wedding Celebration</title>
+  <title>Chinmaya &amp; Seema — The Grand Celebration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italianno&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/palace-at-dusk.webp">
   <link rel="preload" as="image" href="assets/chinmaya-seema-couple.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="site-locked">
-  <!-- Opening: an invitation folio unfolds; no floral or curtain decoration. -->
-  <div class="intro" id="openingScreen" aria-label="Wedding invitation opening">
-    <div class="intro-atmosphere" aria-hidden="true">
-      <div class="ambient-light ambient-light-one"></div>
-      <div class="ambient-light ambient-light-two"></div>
-      <div class="dust-field" id="introDust"></div>
-      <div class="intro-grain"></div>
-    </div>
+<body>
+  <main>
+    <!-- The hero is the opening: one palace scene, one couple portrait, one clear message. -->
+    <section class="grand-hero" id="home">
+      <div class="scene scene-background" aria-hidden="true"></div>
+      <div class="scene scene-grade" aria-hidden="true"></div>
+      <div class="scene scene-vignette" aria-hidden="true"></div>
+      <div class="scene scene-light" aria-hidden="true"></div>
+      <canvas class="gold-dust" id="goldDust" aria-hidden="true"></canvas>
+      <div class="scene-glow glow-left" aria-hidden="true"></div>
+      <div class="scene-glow glow-right" aria-hidden="true"></div>
 
-    <div class="intro-topline">
-      <span>THE SAHOO &amp; BAGH FAMILIES</span>
-      <span class="topline-rule"></span>
-      <span>SAMBALPUR · INDIA</span>
-    </div>
+      <header class="hero-top">
+        <a class="wordmark" href="#home" aria-label="Chinmaya and Seema home">C<span>&amp;</span>S</a>
+        <p class="hero-topline">WITH THE BLESSINGS OF OUR FAMILIES</p>
+        <a class="top-scroll" href="#invitation">EXPLORE THE INVITATION <span>↓</span></a>
+      </header>
 
-    <div class="folio-scene">
-      <div class="folio-shadow"></div>
-      <div class="folio-back"></div>
-      <div class="invitation-sheet" id="invitationSheet">
-        <div class="sheet-border"></div>
-        <div class="sheet-content">
-          <div class="sheet-overline">YOU ARE CORDIALLY INVITED</div>
-          <div class="seal-mark" aria-label="Chinmaya and Seema monogram">
-            <span class="seal-initial">C</span>
-            <span class="seal-amp">&amp;</span>
-            <span class="seal-initial">S</span>
-          </div>
-          <p class="sheet-intro">TO CELEBRATE THE WEDDING OF</p>
-          <h1 class="intro-names">
-            <span id="introGroom">Chinmaya</span>
-            <i>&amp;</i>
-            <span id="introBride">Seema</span>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="kicker-line"></span><span>A CELEBRATION OF LOVE</span><span class="kicker-line"></span></div>
+          <p class="hero-intro" id="heroIntro">Two families. One beautiful beginning.</p>
+          <h1 class="hero-names" aria-label="Chinmaya and Seema">
+            <span class="name-line" id="groomHero">Chinmaya</span>
+            <span class="name-amp">&amp;</span>
+            <span class="name-line" id="brideHero">Seema</span>
           </h1>
-          <div class="sheet-divider"><span></span><b>✦</b><span></span></div>
-          <p class="sheet-date">07 FEBRUARY 2027 <span>·</span> SAMBALPUR</p>
-          <p class="sheet-venue">ROYAL RETREAT · AINTHAPALI</p>
-          <div class="sheet-choice-label">PLEASE CHOOSE YOUR INVITATION</div>
-          <div class="entry-choices">
-            <button class="entry-choice" data-flow="groom" type="button">
-              <span class="entry-choice-index">01</span>
-              <span class="entry-choice-title">Groom's family</span>
-              <span class="entry-choice-note">THE SAHOO FAMILY</span>
-              <span class="entry-choice-arrow">↗</span>
-            </button>
-            <button class="entry-choice" data-flow="bride" type="button">
-              <span class="entry-choice-index">02</span>
-              <span class="entry-choice-title">Bride's family</span>
-              <span class="entry-choice-note">THE BAGH FAMILY</span>
-              <span class="entry-choice-arrow">↗</span>
-            </button>
+          <div class="hero-meta">
+            <span id="heroDate">07 FEBRUARY 2027</span>
+            <i></i>
+            <span id="heroLocation">SAMBALPUR, ODISHA</span>
           </div>
-          <div class="sheet-bottom">WITH LOVE · WITH BLESSINGS · WITH JOY</div>
+          <p class="hero-description">Joyfully invite you to be part of their wedding celebration.</p>
+
+          <div class="family-entry">
+            <p class="entry-label">PLEASE JOIN US THROUGH YOUR FAMILY INVITATION</p>
+            <div class="family-actions">
+              <button class="family-button" data-family="groom" type="button">
+                <span class="family-index">01</span>
+                <span class="family-button-copy"><strong>Groom's family</strong><small>THE SAHOO FAMILY</small></span>
+                <span class="family-arrow">↗</span>
+              </button>
+              <button class="family-button" data-family="bride" type="button">
+                <span class="family-index">02</span>
+                <span class="family-button-copy"><strong>Bride's family</strong><small>THE BAGH FAMILY</small></span>
+                <span class="family-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="couple-stage" aria-hidden="true">
+          <div class="couple-aura"></div>
+          <div class="couple-backlight"></div>
+          <img class="hero-couple" src="assets/chinmaya-seema-couple.webp" alt="">
+          <div class="couple-floor"></div>
+          <div class="couple-caption">Chinmaya <span>&amp;</span> Seema</div>
         </div>
       </div>
 
-      <div class="envelope-front" aria-hidden="true">
-        <div class="envelope-flap envelope-flap-left"></div>
-        <div class="envelope-flap envelope-flap-right"></div>
-        <div class="envelope-pocket"></div>
-        <div class="wax-seal" id="waxSeal">
-          <span>C</span><i>&amp;</i><span>S</span>
-        </div>
+      <div class="hero-bottom">
+        <div class="hero-location">ROYAL RETREAT <span>·</span> AINTHAPALI <span>·</span> SAMBALPUR</div>
+        <div class="scroll-indicator"><span class="scroll-indicator-line"></span><span>SCROLL TO DISCOVER</span></div>
+        <div class="hero-date-stamp">07 <span> / </span> 02 <span> / </span> 27</div>
       </div>
-      <div class="envelope-top-flap" id="envelopeFlap" aria-hidden="true"></div>
-    </div>
+      <div class="hero-edge" aria-hidden="true"></div>
+    </section>
 
-    <div class="intro-bottomline">
-      <span>AN INVITATION TO CELEBRATE</span>
-      <span class="bottomline-dot"></span>
-      <span>07 · 02 · 2027</span>
-    </div>
-    <button class="skip-intro" id="skipIntro" type="button" aria-label="Skip opening animation">SKIP INTRO ↗</button>
-  </div>
-
-  <div class="entry-particle-layer" id="entryParticles" aria-hidden="true"></div>
-  <div class="site-shell" id="siteShell">
-    <div class="page-progress" id="pageProgress"></div>
-    <header class="site-header">
-      <a class="brand-mark" href="#home" aria-label="Chinmaya and Seema, back to top">C<span>&amp;</span>S</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+    <header class="main-header" id="mainHeader">
+      <a class="main-brand" href="#home">C<span>&amp;</span>S</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav">
         <a href="#invitation">Invitation</a>
         <a href="#countdown">Countdown</a>
-        <a href="#programme">Programme</a>
+        <a href="#programme">Celebrations</a>
         <a href="#venue">Venue</a>
         <a href="#rsvp">RSVP</a>
       </nav>
     </header>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-backdrop" aria-hidden="true"><div class="hero-orb"></div><div class="hero-orb hero-orb-two"></div></div>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow reveal">A NEW CHAPTER BEGINS</p>
-            <p class="hero-script reveal" id="flowWelcome">Together with our families</p>
-            <h2 class="hero-title">
-              <span class="hero-title-line reveal" id="groomName">CHINMAYA</span>
-              <span class="hero-and reveal">and</span>
-              <span class="hero-title-line reveal" id="brideName">SEEMA</span>
-            </h2>
-            <div class="hero-rule reveal"><span></span><b>✦</b><span></span></div>
-            <p class="hero-date reveal" id="heroDate">SUNDAY, 7 FEBRUARY 2027</p>
-            <p class="hero-place reveal" id="heroPlace">ROYAL RETREAT · SAMBALPUR</p>
-            <a class="discover-link reveal" href="#invitation">DISCOVER OUR INVITATION <span>↓</span></a>
-          </div>
-          <div class="hero-art-wrap">
-            <div class="hero-art-frame" aria-hidden="true"><span></span><span></span></div>
-            <div class="hero-art-glow" aria-hidden="true"></div>
-            <img class="couple-art" src="assets/chinmaya-seema-couple.webp" alt="A bride in a ruby-red lehenga and a groom in an ivory embroidered sherwani">
-            <div class="hero-art-caption">A beautiful beginning</div>
-            <div class="hero-image-index">01 <i>—</i> 02 <i>—</i> 27</div>
-          </div>
+    <section class="invitation-section section-light" id="invitation">
+      <div class="section-index">01 <span>—</span> THE INVITATION</div>
+      <div class="invitation-layout">
+        <div class="invitation-heading">
+          <p class="eyebrow reveal">A NOTE FROM OUR FAMILIES</p>
+          <h2 class="editorial-title reveal">With joyful hearts,<br><em>we invite you.</em></h2>
+          <div class="fine-rule reveal"><span></span><b>✦</b><span></span></div>
+          <p class="invitation-copy reveal" id="invitationMessage">We cordially invite you and your family to join us in celebrating the wedding of our beloved children.</p>
         </div>
-        <div class="hero-footer"><span>ROYAL RETREAT · AINTHAPALI</span><span class="footer-cross">✳</span><span>SAMBALPUR · ODISHA</span></div>
-      </section>
+        <div class="invitation-card reveal">
+          <div class="card-ornament">C <i>&amp;</i> S</div>
+          <div class="card-caption">TO BE UNITED IN MARRIAGE</div>
+          <div class="card-names"><span id="groomCard">CHINMAYA</span><i>with</i><span id="brideCard">SEEMA</span></div>
+          <div class="card-divider"><span></span>✦<span></span></div>
+          <p id="brideLine">Youngest daughter of Smt. Baidehi Bagh and Sri. Dhirendra Bagh of Deulmunda, Dist.: Subarnapur.</p>
+          <p class="card-event-date">ON SUNDAY, THE SEVENTH OF FEBRUARY<br>TWO THOUSAND TWENTY-SEVEN</p>
+          <p class="card-venue">AT ROYAL RETREAT, AINTHAPALI<br>SAMBALPUR · ODISHA</p>
+          <div class="card-bottom-rule"></div>
+        </div>
+      </div>
+      <div class="hosts-line reveal">
+        <div class="host-label">WITH WARM REGARDS</div>
+        <div class="host-names" id="familyRegards"><span>Smt. Parbati Sahoo</span><span>Sri. Jayanarayan Sahoo</span></div>
+      </div>
+    </section>
 
-      <section class="invitation-section section-pad" id="invitation">
-        <div class="section-heading-block">
-          <p class="eyebrow reveal">WITH THE BLESSINGS OF OUR FAMILIES</p>
-          <h2 class="section-title reveal">A day of love.<br><em>A lifetime of togetherness.</em></h2>
-          <p class="section-copy reveal" id="introMessage">We cordially invite you and your family to join us in celebrating the wedding of our beloved children.</p>
+    <section class="countdown-section" id="countdown">
+      <div class="countdown-backdrop" aria-hidden="true"></div>
+      <div class="countdown-content">
+        <p class="eyebrow reveal">THE DAY WE HAVE BEEN WAITING FOR</p>
+        <h2 class="countdown-title reveal">A little closer to <em>forever.</em></h2>
+        <div class="countdown-clock reveal" aria-live="off">
+          <div class="time-unit"><strong id="days">000</strong><span>DAYS</span></div>
+          <i>:</i>
+          <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
+          <i>:</i>
+          <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+          <i>:</i>
+          <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
         </div>
-        <div class="invitation-detail reveal">
-          <div class="detail-label">THE FAMILIES INVITE YOU</div>
-          <div class="detail-names"><span id="detailGroom">CHINMAYA</span><i>with</i><span id="detailBride">SEEMA</span></div>
-          <div class="detail-rule"><span></span>✦<span></span></div>
-          <p id="brideFamilyLine">Youngest daughter of Smt. Baidehi Bagh and Sri. Dhirendra Bagh of Deulmunda, Dist.: Subarnapur.</p>
-          <p class="detail-date">TO BE SOLEMNIZED ON <strong>7TH FEBRUARY 2027, SUNDAY</strong><br>AT <strong>ROYAL RETREAT, SAMBALPUR, AINTHAPALI</strong><br>(NEAR BHALUPALI CHOWK) AS PER THE PROGRAMME.</p>
-        </div>
-        <div class="invitation-signoff reveal">
-          <span class="signoff-rule"></span>
-          <p>We would be delighted to have your gracious presence and blessings on this special occasion.</p>
-          <span class="signoff-rule"></span>
-          <div class="signoff-label">WITH WARM REGARDS</div>
-          <div class="family-signatures" id="familyRegards"><span>Smt. Parbati Sahoo</span><span>Sri. Jayanarayan Sahoo</span></div>
-        </div>
-      </section>
+        <p class="countdown-note" id="countdownMessage">The celebrations begin soon.</p>
+      </div>
+      <div class="countdown-side-note">CHINMAYA <span>&amp;</span> SEEMA · 2027</div>
+    </section>
 
-      <section class="countdown-section" id="countdown">
-        <div class="countdown-inner">
-          <p class="eyebrow reveal">THE MOMENT WE HAVE BEEN WAITING FOR</p>
-          <h2 class="section-title reveal">Until we say <em>“I do”.</em></h2>
-          <div class="countdown-clock" aria-live="off">
-            <div class="time-unit"><strong id="days">000</strong><span>DAYS</span></div>
-            <i class="time-separator">:</i>
-            <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
-            <i class="time-separator">:</i>
-            <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
-            <i class="time-separator">:</i>
-            <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
-          </div>
-          <p class="countdown-message" id="countdownMessage">A little more time until forever begins.</p>
+    <section class="programme-section section-light" id="programme">
+      <div class="programme-head">
+        <div class="section-index">02 <span>—</span> THE CELEBRATIONS</div>
+        <div class="programme-title-wrap">
+          <p class="eyebrow reveal">EVERY MOMENT, A MEMORY</p>
+          <h2 class="editorial-title reveal">The wedding<br><em>celebrations.</em></h2>
         </div>
-        <div class="countdown-decoration" aria-hidden="true">C <span>&amp;</span> S</div>
-      </section>
+        <p class="programme-intro reveal">From the first family ritual to the evening reception, we would love to celebrate every moment with you.</p>
+      </div>
+      <div class="event-grid" id="eventGrid"></div>
+    </section>
 
-      <section class="programme-section section-pad" id="programme">
-        <div class="programme-intro">
-          <p class="eyebrow reveal">THE CELEBRATIONS</p>
-          <h2 class="section-title reveal">Moments that make<br><em>memories.</em></h2>
-          <p class="section-copy reveal">Every ritual, every gathering, every little moment — made more special with you.</p>
-        </div>
-        <div class="programme-list" id="eventTimeline" aria-live="polite"></div>
-      </section>
+    <section class="venue-section" id="venue">
+      <div class="venue-photo-layer" aria-hidden="true"></div>
+      <div class="venue-panel">
+        <div class="section-index">03 <span>—</span> THE DESTINATION</div>
+        <p class="eyebrow reveal">WE LOOK FORWARD TO WELCOMING YOU</p>
+        <h2 class="venue-title reveal">Meet us at<br><em>Royal Retreat.</em></h2>
+        <p class="venue-address reveal" id="venueAddress">Ainthapali, near Bhalupali Chowk<br>Sambalpur, Odisha, India</p>
+        <a class="map-button reveal" id="mapLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Royal+Retreat+Ainthapali+Sambalpur+Odisha+India">OPEN IN GOOGLE MAPS <span>↗</span></a>
+      </div>
+      <div class="venue-ornament">C<span>&amp;</span>S</div>
+    </section>
 
-      <section class="venue-section section-pad" id="venue">
-        <div class="venue-heading">
-          <p class="eyebrow reveal">THE PLACE WHERE WE CELEBRATE</p>
-          <h2 class="section-title reveal">Meet us in <em>Sambalpur.</em></h2>
-        </div>
-        <div class="venue-list" id="venueList"></div>
-      </section>
+    <section class="family-section section-light">
+      <div class="section-index">04 <span>—</span> WITH LOVE</div>
+      <p class="eyebrow reveal">WITH BEST WISHES FROM</p>
+      <h2 class="family-title reveal">The Sahoo <em>family &amp; relatives.</em></h2>
+      <div class="family-rule reveal"><span></span>✦<span></span></div>
+      <div class="family-footer-names reveal" id="familyRegardsFooter"><span>Smt. Parbati Sahoo</span><span>Sri. Jayanarayan Sahoo</span></div>
+      <p class="family-footnote reveal">YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE.</p>
+    </section>
 
-      <section class="family-section section-pad">
-        <p class="eyebrow reveal">WITH WARM REGARDS</p>
-        <h2 class="section-title reveal">The Sahoo <em>family.</em></h2>
-        <div class="family-names reveal" id="familyRegardsBottom"><span>Smt. Parbati Sahoo</span><span>Sri. Jayanarayan Sahoo</span></div>
-        <p class="family-relatives reveal" id="familyName">THE SAHOO FAMILY AND RELATIVES</p>
-      </section>
-
-      <section class="rsvp-section section-pad" id="rsvp">
-        <p class="eyebrow reveal">KINDLY REPLY</p>
-        <h2 class="section-title reveal">Will you <em>join us?</em></h2>
-        <p class="section-copy reveal">Your presence is the greatest gift. Please let our family know if you can celebrate with us.</p>
-        <div class="rsvp-actions reveal" id="rsvpActions">
-          <a class="rsvp-yes" id="rsvpYes" href="#">YES, WE'RE COMING <span>↗</span></a>
-          <button class="rsvp-no" id="rsvpNo" type="button">SORRY, CAN'T ATTEND <span>↗</span></button>
-        </div>
-        <p class="rsvp-whisper" id="rsvpWhisper">We hope to celebrate together.</p>
-      </section>
-
-      <section class="closing-section">
-        <div class="closing-monogram">C<span>&amp;</span>S</div>
-        <p class="closing-script">With love &amp; gratitude</p>
-        <h2>Thank you for being<br><em>part of our story.</em></h2>
-        <p id="closingMessage">Thank you for joining us on this special day. We look forward to celebrating together.</p>
-        <div class="closing-family" id="closingFamily">THE SAHOO FAMILY AND RELATIVES</div>
-        <div class="closing-date">07 · 02 · 2027</div>
-      </section>
-    </main>
+    <section class="rsvp-section" id="rsvp">
+      <div class="rsvp-glow"></div>
+      <div class="section-index">05 <span>—</span> KINDLY REPLY</div>
+      <p class="eyebrow reveal">WE HOPE YOU CAN JOIN US</p>
+      <h2 class="rsvp-title reveal">Will you be<br><em>celebrating with us?</em></h2>
+      <p class="rsvp-copy reveal">Your presence is the greatest gift. Please let our family know if you can be with us.</p>
+      <div class="rsvp-actions reveal" id="rsvpActions">
+        <a class="rsvp-yes" id="rsvpYes" href="#">YES, WE'RE COMING <span>↗</span></a>
+        <button class="rsvp-no" id="rsvpNo" type="button">SORRY, CAN'T ATTEND <span>↗</span></button>
+      </div>
+      <p class="rsvp-whisper" id="rsvpWhisper">We hope to celebrate together.</p>
+    </section>
 
     <footer class="site-footer">
-      <span id="footerNames">CHINMAYA &amp; SEEMA</span>
-      <span>MADE WITH LOVE <b>♥</b></span>
+      <div class="footer-monogram">C<span>&amp;</span>S</div>
+      <p>MADE WITH LOVE · THE SAHOO FAMILY</p>
+      <a href="#home">BACK TO TOP ↑</a>
     </footer>
-  </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
