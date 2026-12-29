@@ -169,6 +169,7 @@
   };
   const chooseFamily = (family, button) => {
     selectedFamily = family === "bride" ? "bagh" : "sahoo";
+    document.documentElement.classList.add("invitation-entered");
     document.body.dataset.family = selectedFamily;
     $$(".family-button").forEach((el) => el.classList.toggle("is-selected", el === button));
     if (gsapReady) {
@@ -402,10 +403,10 @@
       });
     });
     gsap.to(".scene-background",{yPercent:8,ease:"none",scrollTrigger:{trigger:".grand-hero",start:"top top",end:"bottom top",scrub:.8}});
-    gsap.fromTo(".invitation-card",{y:50,rotateY:5,opacity:0},{y:0,rotateY:0,opacity:1,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:".invitation-card",start:"top 82%",once:true}});
-    gsap.fromTo(".countdown-title",{y:26,opacity:0},{y:0,opacity:1,duration:.9,scrollTrigger:{trigger:".countdown-section",start:"top 80%",once:true}});
+    gsap.fromTo(".invitation-card",{y:50,rotateY:5,opacity:0,filter:"blur(8px)"},{y:0,rotateY:0,opacity:1,filter:"blur(0px)",duration:1.2,ease:"power3.out",scrollTrigger:{trigger:".invitation-card",start:"top 82%",once:true}});
+    gsap.fromTo(".countdown-title",{y:26,opacity:0,filter:"blur(6px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.9,scrollTrigger:{trigger:".countdown-section",start:"top 80%",once:true}});
     gsap.fromTo(".time-unit strong",{y:34,opacity:0},{y:0,opacity:1,duration:.8,stagger:.12,ease:"back.out(1.3)",scrollTrigger:{trigger:".countdown-clock",start:"top 86%",once:true}});
-    gsap.fromTo(".event-card",{y:42,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.85,stagger:.13,ease:"power3.out",scrollTrigger:{trigger:".event-grid",start:"top 82%",once:true}});
+    gsap.fromTo(".event-card",{y:42,opacity:0,scale:.98,filter:"blur(6px)"},{y:0,opacity:1,scale:1,filter:"blur(0px)",duration:.85,stagger:.13,ease:"power3.out",scrollTrigger:{trigger:".event-grid",start:"top 82%",once:true}});
     gsap.fromTo(".venue-panel",{x:-30,opacity:0},{x:0,opacity:1,duration:1,scrollTrigger:{trigger:".venue-section",start:"top 72%",once:true}});
     gsap.fromTo(".couple-caption",{x:20,opacity:0},{x:0,opacity:1,duration:.8,scrollTrigger:{trigger:".grand-hero",start:"top top",once:true}});
   } else {

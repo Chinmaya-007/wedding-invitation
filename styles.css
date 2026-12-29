@@ -231,8 +231,8 @@ a{color:inherit}button{font:inherit;-webkit-tap-highlight-color:transparent}
 .site-footer p{margin:0}.site-footer>a{text-decoration:none;color:#d8bd87}
 
 /* Motion defaults and reduced motion */
-.reveal{opacity:0;transform:translateY(28px);filter:blur(4px)}
-.reveal.is-visible{opacity:1;transform:none;filter:none;transition:opacity .85s ease,transform .9s var(--ease),filter .9s ease}
+.reveal{opacity:0;transform:translateY(28px);filter:none}
+.reveal.is-visible{opacity:1;transform:none;filter:none;transition:opacity .85s ease,transform .9s var(--ease)}
 @media(max-width:980px){
  .hero-content{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);padding-inline:4vw}
  .hero-names{font-size:clamp(58px,8.4vw,94px)}
@@ -345,3 +345,8 @@ a{color:inherit}button{font:inherit;-webkit-tap-highlight-color:transparent}
 .sangeet-dancer circle{stroke-width:1.5}
 @keyframes dancerSway{from{transform:rotate(-9deg) translateY(2px)}to{transform:rotate(11deg) translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.sangeet-dancer{animation:none}}
+
+
+/* Entry gate: the invitation is revealed only after a family choice. */
+html:not(.invitation-entered){overflow:hidden;height:100%}
+html:not(.invitation-entered) body{overflow:hidden;height:100%;overscroll-behavior:none}
