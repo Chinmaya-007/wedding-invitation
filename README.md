@@ -59,3 +59,16 @@ A Sangeet motif is available if the event is added later, but Sangeet is not lis
 - RSVP yes opens WhatsApp once `whatsappNumber` is set.
 - The decline button evades pointer, touch, click and keyboard interaction by design.
 - The site is responsive and honours reduced-motion preferences.
+
+
+## Responsive layout update
+
+The responsive stylesheet now has dedicated layouts for:
+- Compact phones down to 320px wide.
+- Typical Android and iPhone portrait sizes.
+- Short-height phones, where the hero compresses the portrait to keep the family choices visible before the invitation unlocks.
+- Phone landscape orientation.
+- Tablet portrait and tablet landscape.
+- Touch devices, where hover-only blur and pointer effects are removed.
+
+Mobile details include thumb-sized navigation and RSVP controls, a two-column family selector, a stacked hero, full-width event cards, a four-part countdown that fits narrow screens, safe-area spacing for notched phones, and prevention of horizontal page overflow.

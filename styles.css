@@ -350,3 +350,367 @@ a{color:inherit}button{font:inherit;-webkit-tap-highlight-color:transparent}
 /* Entry gate: the invitation is revealed only after a family choice. */
 html:not(.invitation-entered){overflow:hidden;height:100%}
 html:not(.invitation-entered) body{overflow:hidden;height:100%;overscroll-behavior:none}
+
+
+
+/* ─────────────────────────────────────────────────────────────
+   MOBILE + TABLET REFINEMENT
+   Layout is composed for narrow screens, not merely scaled down.
+   ───────────────────────────────────────────────────────────── */
+html, body { max-width:100%; overflow-x:clip; }
+img, svg, canvas, video { max-width:100%; }
+button, a { -webkit-tap-highlight-color:transparent; }
+:where(.hero-copy,.couple-stage,.invitation-layout,.invitation-heading,
+       .invitation-card,.programme-head,.event-card,.venue-panel,
+       .family-section,.rsvp-section,.site-footer) { min-width:0; }
+
+/* Tablet landscape / portrait: maintain a balanced two-column hero. */
+@media (min-width:701px) and (max-width:980px) {
+  .hero-content {
+    grid-template-columns:minmax(0, .98fr) minmax(0, 1.02fr);
+    gap:clamp(12px,2.2vw,24px);
+    padding:94px 3.6vw 72px;
+  }
+  .hero-names { font-size:clamp(56px,7.8vw,78px); }
+  .hero-intro { font-size:clamp(18px,2vw,23px); }
+  .hero-description { max-width:330px;font-size:15px; }
+  .family-entry { margin-top:27px; }
+  .family-actions { gap:7px; }
+  .family-button {
+    min-height:68px;
+    grid-template-columns:18px minmax(0,1fr) 12px;
+    gap:5px;padding:10px 8px;
+  }
+  .family-button-copy strong { font-size:clamp(14px,1.7vw,18px); }
+  .family-button-copy small { font-size:5.5px;letter-spacing:.08em; }
+  .couple-stage { min-height:420px; }
+  .hero-couple { max-width:100%;max-height:calc(100svh - 150px); }
+  .programme-head { grid-template-columns:1fr 1fr; }
+  .programme-intro { grid-column:2; }
+  .event-grid { grid-template-columns:1fr; }
+  .event-card { grid-template-columns:100px minmax(0,1fr); }
+  .venue-ornament { right:5%;font-size:clamp(100px,15vw,160px); }
+}
+
+/* Phones: one column, readable type, thumb-sized controls. */
+@media (max-width:700px) {
+  html { scroll-padding-top:66px; }
+  body { min-width:0;width:100%; }
+  .grand-hero {
+    width:100%;height:auto;min-height:100svh;max-height:none;
+    display:flex;flex-direction:column;padding-bottom:0;
+    overflow:hidden;
+  }
+  .scene-background { background-position:center center; }
+  .scene-grade {
+    background:
+      linear-gradient(180deg,rgba(35,13,21,.62) 0%,rgba(43,16,25,.50) 37%,rgba(39,14,23,.64) 70%,rgba(25,8,15,.88) 100%),
+      linear-gradient(90deg,rgba(36,14,22,.2),transparent);
+  }
+  .hero-top {
+    top:max(14px,env(safe-area-inset-top));left:17px;right:17px;
+    grid-template-columns:36px minmax(0,1fr);gap:10px;
+  }
+  .wordmark { width:34px;height:34px; }
+  .hero-topline { font-size:6.5px;letter-spacing:.13em;line-height:1.5;text-align:right; }
+  .top-scroll { display:none; }
+
+  .hero-content {
+    position:relative;inset:auto;flex:1;min-width:0;width:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:clamp(75px,10svh,94px) 17px 54px;gap:0;
+  }
+  .hero-copy { width:100%;max-width:530px;text-align:center;padding:0;z-index:5; }
+  .hero-kicker { justify-content:center;font-size:6.5px;letter-spacing:.18em;gap:8px; }
+  .kicker-line { width:19px;flex:0 0 19px; }
+  .hero-intro { margin:14px 0 8px;font-size:clamp(16px,4.7vw,20px);line-height:1.25; }
+  .hero-names {
+    align-items:center;width:100%;font-size:clamp(48px,12.8vw,68px);
+    line-height:.9;letter-spacing:-.055em;gap:0;
+  }
+  .name-line { max-width:100%; }
+  .name-amp { font-size:38px;line-height:.85;margin:6px 0 7px; }
+  .hero-meta {
+    justify-content:center;flex-wrap:wrap;gap:8px 10px;
+    margin-top:17px;font-size:7px;letter-spacing:.12em;line-height:1.6;
+  }
+  .hero-meta i { flex:0 0 3px; }
+  .hero-description { max-width:300px;margin:10px auto 0;font-size:14px;line-height:1.45; }
+  .family-entry { width:100%;margin:21px auto 0; }
+  .entry-label { font-size:6.5px;letter-spacing:.12em;line-height:1.5;margin:0 0 10px; }
+  .family-actions { width:100%;max-width:470px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+  .family-button {
+    width:100%;min-width:0;min-height:66px;
+    grid-template-columns:minmax(0,1fr) 12px;gap:4px;padding:10px 9px;
+    text-align:left;
+  }
+  .family-index { display:none; }
+  .family-button-copy { min-width:0;gap:5px; }
+  .family-button-copy strong {
+    font-size:clamp(14px,4vw,17px);line-height:1.05;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+  .family-button-copy small {
+    font-size:clamp(5.8px,1.6vw,7px);letter-spacing:.07em;
+    line-height:1.35;white-space:normal;
+  }
+  .family-arrow { font-size:13px;align-self:center; }
+  .couple-stage {
+    width:100%;height:clamp(205px,34svh,300px);min-height:0;max-height:300px;
+    flex:0 0 auto;margin:6px 0 0;align-self:stretch;
+  }
+  .couple-aura { width:85%;height:80%;bottom:0; }
+  .couple-backlight { width:78%;height:85%;bottom:0; }
+  .hero-couple {
+    display:block;height:100%;width:auto;max-width:100%;max-height:100%;
+    object-fit:contain;object-position:center bottom;
+    transform:translate3d(0,0,0) scale(1.02);
+  }
+  .couple-floor { left:14%;right:14%;height:10%; }
+  .couple-caption { right:5%;bottom:3%;font-size:20px; }
+  .hero-bottom {
+    position:absolute;bottom:max(11px,env(safe-area-inset-bottom));
+    left:17px;right:17px;grid-template-columns:minmax(0,1fr) auto;gap:8px;
+    align-items:end;
+  }
+  .hero-location { font-size:6px;letter-spacing:.08em;line-height:1.4; }
+  .hero-location span { padding:0 2px; }
+  .scroll-indicator { display:none; }
+  .hero-date-stamp { font-size:6px;letter-spacing:.14em;white-space:nowrap; }
+  .hero-edge { inset:6px; }
+
+  /* Navigation opens as a full-width, high contrast mobile panel. */
+  .main-header { height:64px;padding:0 18px; }
+  .main-brand { font-size:21px; }
+  .menu-toggle { display:block;width:44px;height:44px;cursor:pointer; }
+  .main-nav {
+    display:none;position:absolute;top:63px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:10px 22px 18px;background:rgba(250,245,235,.99);
+    border-bottom:1px solid var(--line);box-shadow:0 16px 24px rgba(42,23,20,.09);
+  }
+  .main-nav.is-open { display:flex; }
+  .main-nav a { min-height:44px;display:flex;align-items:center;padding:10px 0;font-size:9px; }
+
+  /* All sections use a consistent safe gutter. */
+  .invitation-section,.programme-section { padding:68px 18px 76px; }
+  .section-index { font-size:7px;letter-spacing:.17em; }
+  .invitation-layout { grid-template-columns:minmax(0,1fr);gap:29px;margin:37px auto 0; }
+  .invitation-heading { max-width:none; }
+  .editorial-title { font-size:clamp(39px,10.3vw,56px);line-height:1;overflow-wrap:normal; }
+  .invitation-copy { max-width:100%;font-size:16px;line-height:1.58; }
+  .invitation-card {
+    width:100%;min-width:0;min-height:0;
+    padding:42px clamp(17px,5vw,28px);margin:0 auto;
+  }
+  .card-ornament { width:48px;height:48px; }
+  .card-caption { margin:24px 0 13px;font-size:6.5px; }
+  .card-names { font-size:clamp(31px,8.5vw,43px);line-height:1.1; }
+  .invitation-card>p { font-size:14px;line-height:1.55; }
+  .invitation-card .card-event-date,.invitation-card .card-venue {
+    font-size:6.5px;line-height:1.85;letter-spacing:.08em;
+  }
+  .hosts-line { margin:40px auto 0; }
+  .host-names { flex-direction:column;gap:8px;font-size:19px; }
+
+  .countdown-section { padding:70px 14px 74px; }
+  .countdown-section:before { inset:12px; }
+  .countdown-section:after { inset:18px; }
+  .countdown-title { font-size:clamp(35px,9vw,45px);line-height:1.1;margin:15px 0 30px; }
+  .countdown-clock { width:100%;max-width:430px;margin:0 auto;gap:clamp(4px,2vw,9px); }
+  .time-unit { flex:1 1 0;min-width:0;gap:8px; }
+  .time-unit strong { font-size:clamp(29px,8.5vw,43px);line-height:1; }
+  .time-unit span { font-size:clamp(6px,1.7vw,7px);letter-spacing:.08em; }
+  .countdown-clock>i { font-size:18px;transform:translateY(-7px); }
+  .countdown-note { font-size:15px;line-height:1.45;padding:0 10px; }
+  .countdown-side-note { display:none; }
+
+  .programme-head { display:block;margin:0 auto 31px; }
+  .programme-title-wrap { margin:16px 0 12px; }
+  .programme-title-wrap .editorial-title { margin:0; }
+  .programme-intro { max-width:100%;margin:0;font-size:15px;line-height:1.5; }
+  .event-grid { display:grid;grid-template-columns:minmax(0,1fr);gap:10px; }
+  .event-card {
+    width:100%;min-width:0;min-height:0;
+    grid-template-columns:70px minmax(0,1fr);gap:12px;padding:14px 12px;
+  }
+  .event-art { width:64px;height:64px; }
+  .event-svg { width:51px;height:51px; }
+  .event-index-watermark { right:8px;top:3px;font-size:57px; }
+  .event-meta { display:flex;flex-wrap:wrap;gap:4px 6px;font-size:6.8px;letter-spacing:.08em;line-height:1.5; }
+  .event-info { min-width:0; }
+  .event-info h3 { font-size:clamp(18px,5.4vw,22px);line-height:1.12;overflow-wrap:anywhere; }
+  .event-time { font-size:7px;letter-spacing:.09em;line-height:1.45; }
+  .event-description { font-size:13px;line-height:1.42;overflow-wrap:anywhere; }
+  .event-venue { font-size:6px;letter-spacing:.08em;line-height:1.4; }
+
+  .venue-section { min-height:470px;padding:68px 21px 76px; }
+  .venue-section .section-index { margin-bottom:30px; }
+  .venue-title { font-size:clamp(42px,11vw,55px);line-height:1.02; }
+  .venue-address { max-width:280px;font-size:15px;line-height:1.55; }
+  .map-button { min-height:48px;margin-top:22px;padding:13px 15px;font-size:7px; }
+  .venue-ornament { right:3%;bottom:3%;font-size:76px; }
+
+  .family-section { padding:68px 18px 78px; }
+  .family-title { max-width:100%;font-size:clamp(35px,9vw,45px);line-height:1.05; }
+  .family-footer-names { flex-direction:column;gap:8px;font-size:18px; }
+
+  .rsvp-section { padding:70px 17px 76px; }
+  .rsvp-section>.section-index { margin-bottom:28px; }
+  .rsvp-title { font-size:clamp(37px,10vw,48px);line-height:1.02; }
+  .rsvp-copy { max-width:320px;font-size:15px;line-height:1.5; }
+  .rsvp-actions {
+    width:100%;max-width:360px;min-height:152px;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    gap:10px;margin:25px auto 0;padding:0 4px;
+  }
+  .rsvp-yes,.rsvp-no {
+    width:100%;min-width:0;min-height:50px;padding:13px 15px;
+    font-size:7px;letter-spacing:.12em;gap:11px;
+  }
+  .rsvp-no.is-dodging { position:absolute; }
+  .rsvp-whisper { font-size:14px;line-height:1.4;padding:0 5px; }
+
+  .site-footer { display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 16px;text-align:center; }
+  .site-footer p { width:auto;order:0;font-size:6px;letter-spacing:.13em; }
+  .site-footer>a { font-size:7px; }
+
+  /* Avoid transient blur on small screens; opacity/translation still provide motion. */
+  .reveal,.reveal.is-visible { filter:none!important; }
+}
+
+/* Extra-small devices: avoid compressed two-button labels and overflowing names. */
+@media (max-width:380px) {
+  .hero-topline { font-size:5.8px;letter-spacing:.1em; }
+  .hero-content { padding-left:13px;padding-right:13px; }
+  .hero-names { font-size:clamp(45px,13vw,53px); }
+  .hero-intro { font-size:16px; }
+  .hero-meta { font-size:6px;letter-spacing:.08em; }
+  .family-actions { gap:6px; }
+  .family-button { min-height:62px;padding:9px 7px;grid-template-columns:minmax(0,1fr) 10px; }
+  .family-button-copy strong { font-size:13px; }
+  .family-button-copy small { font-size:5.5px;letter-spacing:.04em; }
+  .couple-stage { height:clamp(190px,30svh,235px); }
+  .hero-location { font-size:5px; }
+  .event-card { grid-template-columns:58px minmax(0,1fr);gap:9px;padding:12px 10px; }
+  .event-art { width:55px;height:55px; }
+  .event-svg { width:45px;height:45px; }
+  .event-info h3 { font-size:18px; }
+  .time-unit strong { font-size:28px; }
+  .time-unit span { font-size:5.5px; }
+  .countdown-clock>i { font-size:15px; }
+}
+
+/* Short phones: keep the family selection and the portrait in the first screen. */
+@media (max-width:700px) and (max-height:740px) {
+  .hero-content { padding-top:72px;padding-bottom:48px; }
+  .hero-intro { margin:10px 0 6px;font-size:16px; }
+  .hero-names { font-size:clamp(43px,11vw,56px); }
+  .name-amp { font-size:32px;margin:4px 0 5px; }
+  .hero-meta { margin-top:11px; }
+  .hero-description { margin-top:7px;font-size:12px; }
+  .family-entry { margin-top:14px; }
+  .entry-label { margin-bottom:7px; }
+  .family-button { min-height:55px; }
+  .couple-stage { height:clamp(150px,24svh,190px);margin-top:0; }
+  .couple-caption { font-size:17px; }
+}
+
+/* Respect safe areas on notched phones and keep focused controls visible. */
+@supports (padding:max(0px)) {
+  .hero-top { padding-top:env(safe-area-inset-top); }
+  .site-footer { padding-bottom:max(23px,env(safe-area-inset-bottom)); }
+}
+
+
+/* Fine tuning for compact phones (including 320–360px wide devices). */
+@media (max-width:700px) and (max-height:640px) {
+  .grand-hero { min-height:100svh; }
+  .hero-content { padding-top:66px;padding-bottom:38px; }
+  .hero-kicker { font-size:5.7px;gap:6px; }
+  .kicker-line { width:15px;flex-basis:15px; }
+  .hero-intro { margin:8px 0 5px;font-size:15px; }
+  .hero-names { font-size:clamp(40px,10.5vw,50px);line-height:.84; }
+  .name-amp { font-size:28px;margin:3px 0 4px; }
+  .hero-meta { margin-top:8px;font-size:5.7px;gap:6px 8px; }
+  .hero-description { display:none; }
+  .family-entry { margin-top:11px; }
+  .entry-label { font-size:5.7px;margin-bottom:6px; }
+  .family-button { min-height:49px;padding:7px 7px; }
+  .family-button-copy strong { font-size:12.5px; }
+  .family-button-copy small { font-size:4.5px; }
+  .couple-stage { height:clamp(112px,20svh,145px);min-height:112px;margin-top:0; }
+  .couple-caption { font-size:15px; }
+  .hero-bottom { bottom:7px; }
+  .hero-location,.hero-date-stamp { font-size:5.5px; }
+}
+@media (max-width:340px) {
+  .hero-content { padding-left:10px;padding-right:10px; }
+  .hero-names { font-size:40px; }
+  .family-actions { gap:5px; }
+  .family-button { grid-template-columns:minmax(0,1fr) 9px;padding:6px; }
+  .family-button-copy strong { font-size:11.5px; }
+  .family-button-copy small { font-size:4.1px; }
+  .event-card { grid-template-columns:52px minmax(0,1fr);gap:8px;padding:10px 8px; }
+  .event-art { width:50px;height:50px; }
+  .event-svg { width:41px;height:41px; }
+  .event-info h3 { font-size:17px; }
+}
+
+/* Tablet portrait keeps the hero art beside the text without squeezing either. */
+@media (min-width:701px) and (max-width:820px) {
+  .grand-hero { min-height:760px; }
+  .hero-content { padding-left:26px;padding-right:26px;gap:14px; }
+  .hero-names { font-size:clamp(54px,7.6vw,66px); }
+  .hero-intro { font-size:18px; }
+  .family-button-copy strong { font-size:14px; }
+  .family-button-copy small { font-size:5px; }
+  .couple-stage { min-height:430px; }
+  .hero-bottom { left:26px;right:26px; }
+}
+
+/* Never allow animated type or cards to retain a blur on touch devices. */
+@media (hover:none), (pointer:coarse) {
+  .reveal,.reveal.is-visible,
+  .hero-couple,.event-card,.invitation-card,
+  .hero-title-line,.hero-char {
+    filter:none!important;
+  }
+  .family-button,.map-button,.rsvp-yes,.rsvp-no {
+    touch-action:manipulation;
+  }
+}
+
+
+/* Landscape phones: preserve both family choices without forcing a tall page. */
+@media (max-width:900px) and (orientation:landscape) and (max-height:520px) {
+  .grand-hero { height:100svh;min-height:430px;max-height:none; }
+  .hero-content {
+    position:absolute;inset:0;display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:12px;padding:64px 5vw 45px;align-items:center;
+  }
+  .hero-copy { text-align:left;width:100%;padding:0; }
+  .hero-kicker { justify-content:flex-start;font-size:6px; }
+  .hero-intro { margin:9px 0 5px;font-size:16px; }
+  .hero-names { align-items:flex-start;font-size:clamp(42px,7vw,62px); }
+  .name-amp { font-size:29px;margin:3px 0 4px 5px; }
+  .hero-meta { justify-content:flex-start;margin-top:10px;font-size:6px; }
+  .hero-description { margin-top:7px;font-size:12px; }
+  .family-entry { margin-top:12px; }
+  .entry-label { font-size:5.5px;margin-bottom:6px; }
+  .family-actions { gap:6px; }
+  .family-button { min-height:51px;padding:7px;grid-template-columns:minmax(0,1fr) 10px; }
+  .family-index { display:none; }
+  .family-button-copy strong { font-size:clamp(11px,1.8vw,15px); }
+  .family-button-copy small { font-size:5px; }
+  .couple-stage { min-height:0;height:100%;max-height:none;margin:0; }
+  .hero-couple { width:100%;height:100%;max-height:calc(100svh - 100px); }
+  .couple-caption { font-size:17px; }
+  .hero-bottom { left:5vw;right:5vw;bottom:8px; }
+  .hero-location,.hero-date-stamp { font-size:5px; }
+}
+
+@supports not (overflow:clip) {
+  html,body { overflow-x:hidden; }
+}
