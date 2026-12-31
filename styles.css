@@ -714,3 +714,83 @@ button, a { -webkit-tap-highlight-color:transparent; }
 @supports not (overflow:clip) {
   html,body { overflow-x:hidden; }
 }
+
+
+/* V5 MOBILE OVERRIDE — force a true phone layout and avoid stale desktop geometry. */
+*,*::before,*::after { box-sizing:border-box; }
+html,body { max-width:100%; overflow-x:clip; }
+img,svg,canvas { max-width:100%; }
+@media screen and (max-width:700px) {
+  .grand-hero {
+    display:flex !important; flex-direction:column !important;
+    width:100% !important; height:auto !important;
+    min-height:100vh !important; min-height:100svh !important;
+    max-height:none !important; overflow:hidden !important;
+  }
+  .hero-top { left:16px !important; right:16px !important; }
+  .hero-content {
+    position:relative !important; inset:auto !important;
+    display:flex !important; flex:1 0 auto !important;
+    width:100% !important; min-width:0 !important;
+    flex-direction:column !important; align-items:center !important;
+    justify-content:flex-start !important;
+    padding:clamp(76px,10svh,94px) 16px 56px !important;
+    gap:0 !important;
+  }
+  .hero-copy { width:100% !important; max-width:540px !important; text-align:center !important; padding:0 !important; }
+  .hero-kicker { justify-content:center !important; font-size:8px !important; }
+  .hero-intro { font-size:clamp(16px,4.8vw,20px) !important; line-height:1.3 !important; }
+  .hero-names { width:100% !important; align-items:center !important; font-size:clamp(48px,13vw,66px) !important; line-height:.92 !important; }
+  .hero-meta { justify-content:center !important; flex-wrap:wrap !important; font-size:8px !important; line-height:1.5 !important; }
+  .hero-description { max-width:300px !important; margin:10px auto 0 !important; font-size:14px !important; line-height:1.5 !important; }
+  .family-entry { width:100% !important; margin:20px auto 0 !important; }
+  .entry-label { font-size:8px !important; line-height:1.5 !important; }
+  .family-actions { display:grid !important; grid-template-columns:minmax(0,1fr) !important; width:100% !important; max-width:420px !important; gap:9px !important; }
+  .family-button { width:100% !important; min-height:58px !important; padding:11px 14px !important; }
+  .family-button-copy strong { font-size:16px !important; }
+  .family-button-copy small { font-size:8px !important; }
+  .couple-stage {
+    position:relative !important; display:block !important;
+    width:100% !important; height:clamp(205px,32svh,290px) !important;
+    min-height:0 !important; max-height:290px !important;
+    flex:0 0 auto !important; margin:12px 0 0 !important;
+  }
+  .hero-couple { display:block !important; height:100% !important; width:auto !important; max-width:100% !important; max-height:100% !important; object-fit:contain !important; object-position:center bottom !important; }
+  .hero-bottom { left:16px !important; right:16px !important; bottom:max(10px,env(safe-area-inset-bottom)) !important; }
+  .scroll-indicator,.top-scroll { display:none !important; }
+  .main-header { position:sticky !important; top:0 !important; z-index:100 !important; height:62px !important; padding:0 16px !important; }
+  .menu-toggle { display:flex !important; width:44px !important; height:44px !important; align-items:center !important; justify-content:center !important; }
+  .main-nav { display:none !important; position:absolute !important; top:61px !important; left:0 !important; right:0 !important; flex-direction:column !important; align-items:stretch !important; gap:0 !important; padding:10px 22px 18px !important; background:#faf5eb !important; }
+  .main-nav.is-open { display:flex !important; }
+  .main-nav a { display:flex !important; align-items:center !important; min-height:46px !important; padding:10px 0 !important; font-size:11px !important; }
+  .invitation-section,.programme-section,.family-section,.rsvp-section { padding-left:18px !important; padding-right:18px !important; }
+  .invitation-layout { grid-template-columns:minmax(0,1fr) !important; gap:28px !important; }
+  .invitation-card,.event-card { width:100% !important; min-width:0 !important; }
+  .countdown-clock { width:100% !important; max-width:420px !important; }
+  .event-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .venue-section { padding-left:20px !important; padding-right:20px !important; }
+  .rsvp-actions { width:100% !important; max-width:380px !important; }
+}
+@media screen and (max-width:380px) {
+  .hero-names { font-size:clamp(44px,12.5vw,52px) !important; }
+  .hero-content { padding-left:13px !important; padding-right:13px !important; }
+  .family-button-copy strong { font-size:15px !important; }
+  .couple-stage { height:clamp(185px,29svh,235px) !important; }
+}
+
+
+/* Memory lane scrapbook */
+.memory-section{padding:clamp(78px,9vw,125px) clamp(20px,6vw,90px) 100px;background:#f6efe4;overflow:hidden}
+.memory-heading{max-width:1180px;margin:24px auto 18px;display:flex;align-items:end;justify-content:space-between;gap:35px}
+.memory-heading .editorial-title{margin:0}.memory-intro{max-width:310px;margin:0 0 8px;color:#817267;font:italic 16px/1.55 var(--serif)}
+.memory-controls{max-width:1180px;margin:20px auto 18px;display:flex;align-items:center;justify-content:space-between;color:#9c8059;font:500 7px var(--sans);letter-spacing:.2em}
+.memory-controls>div{display:flex;gap:8px}.memory-arrow{width:38px;height:38px;border:1px solid #cdb993;background:transparent;color:#73533d;font:20px var(--serif);cursor:pointer;transition:background .25s,color .25s}.memory-arrow:hover{background:#6b2938;color:#fff}
+.memory-viewport{max-width:1180px;margin:0 auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b79b70 transparent;padding:20px 10px 34px;outline-offset:5px}
+.memory-track{position:relative;display:flex;align-items:center;gap:34px;width:max-content;min-height:390px;padding:22px 18px 20px}
+.memory-track:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted #b99a6c;opacity:.8}
+.memory-card{position:relative;z-index:1;width:220px;flex:0 0 220px;padding:10px 10px 14px;background:#fffdf8;border:1px solid #e6ddcf;box-shadow:0 15px 35px rgba(66,44,30,.13);transform:rotate(var(--tilt));scroll-snap-align:center;transition:transform .35s,box-shadow .35s}
+.memory-card:nth-child(even){margin-top:65px}.memory-card:nth-child(odd){margin-bottom:58px}.memory-card:hover{transform:translateY(-8px) rotate(0deg);box-shadow:0 22px 42px rgba(66,44,30,.2)}
+.memory-card img{display:block;width:100%;height:235px;object-fit:cover;background:#e9dfd0}.memory-note{padding:12px 4px 0;text-align:center}.memory-note span{display:block;color:#aa8958;font:500 6px var(--sans);letter-spacing:.2em}.memory-note strong{display:block;margin:5px 0 3px;color:#4a3030;font:500 17px var(--serif)}.memory-note small{color:#8e7d70;font:italic 12px var(--serif)}
+.venue-reference{width:min(100%,390px);margin:25px 0 0;padding:9px;background:rgba(255,245,224,.09);border:1px solid rgba(231,200,143,.35)}.venue-reference a{display:block;overflow:hidden}.venue-reference img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s}.venue-reference a:hover img{transform:scale(1.04)}.venue-reference figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 3px 2px;color:#e7c991;font:500 6px var(--sans);letter-spacing:.13em}.venue-reference figcaption span{color:#c9b69e;font-size:5px}
+@media(max-width:700px){.memory-section{padding:68px 18px 76px}.memory-heading{display:block;margin-top:20px}.memory-intro{margin-top:18px;max-width:340px;font-size:15px}.memory-track{gap:22px;min-height:340px;padding:18px 10px 20px}.memory-card{width:185px;flex-basis:185px;padding:8px 8px 12px}.memory-card img{height:195px}.memory-card:nth-child(even){margin-top:42px}.memory-card:nth-child(odd){margin-bottom:38px}.memory-note strong{font-size:15px}.venue-reference{width:min(100%,340px);margin-top:22px}.venue-reference figcaption{font-size:5px;letter-spacing:.1em}.venue-reference figcaption span{font-size:4px}}
+@media(prefers-reduced-motion:reduce){.memory-viewport{scroll-behavior:auto}.memory-card,.memory-card:hover{transition:none}}

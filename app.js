@@ -146,6 +146,7 @@
 
   // A restrained family selection moment: light ripple, then glide to the invitation.
   let selectedFamily = "sahoo";
+  const familyView = () => (C.familyViews || {})[selectedFamily === "bagh" ? "bride" : "groom"] || {};
   const petalsHost = $("#entryParticles");
   const emitPetals = () => {
     if (!petalsHost || reduced) return;
@@ -177,8 +178,20 @@
       gsap.to(".hero-copy", { y: -12, duration: .65, ease: "power2.inOut" });
       gsap.to(".hero-couple", { y: -16, scale: 1.025, duration: .85, ease: "power2.inOut" });
     }
-    const familyLabel = selectedFamily === "bagh" ? "the Bagh family" : "the Sahoo family";
-    setText("#heroIntro", `A warm welcome from ${familyLabel}`);
+    const view = familyView();
+    const familyLabel = view.label || (selectedFamily === "bagh" ? "the Bagh family" : "the Sahoo family");
+    setText("#heroIntro", view.welcome || `A warm welcome from ${familyLabel}`);
+    setText("#invitationMessage", view.invite || C.introMessage);
+    setText("#hostLabel", selectedFamily === "bagh" ? "WITH LOVE AND BLESSINGS" : "WITH WARM REGARDS");
+    const familyTitleNode=$("#familyTitle");
+    if(familyTitleNode) familyTitleNode.innerHTML = view.familyTitle || "The family &amp; relatives.";
+    setText("#familyKicker", view.familyKicker || "WITH BEST WISHES FROM");
+    setText("#familyFootnote", view.familyFootnote || "YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE.");
+    setText("#footerFamily", `MADE WITH LOVE · ${selectedFamily === "bagh" ? "THE BAGH FAMILY" : "THE SAHOO FAMILY"}`);
+    setText("#programmeIntro", selectedFamily === "bagh" ? "The Bagh family warmly invites you to join these special celebrations on 7 February." : "From the first family ritual to the evening reception, we would love to celebrate every moment with you.");
+    renderEvents(selectedFamily === "bagh" ? (C.brideEvents || []) : (C.events || []));
+    const names = view.regards || (selectedFamily === "bagh" ? ["Smt. Baidehi Bagh", "Sri. Dhirendra Bagh"] : (C.familyRegards || []));
+    ["#familyRegards", "#familyRegardsFooter"].forEach((selector) => { const node=$(selector); if(node) node.replaceChildren(...names.map((name)=>{const span=document.createElement("span");span.textContent=name;return span;})); });
     setText("#rsvpWhisper", `Your reply will be shared with ${familyLabel}.`);
     updateYesLink();
     emitPetals();
@@ -280,32 +293,55 @@
     if (raw.includes("sangeet")) return "sangeet";
     return "ritual";
   };
-  const events = [...(Array.isArray(C.events) ? C.events : [])].sort((a,b) => (a.date || "").localeCompare(b.date || ""));
   const venues = Array.isArray(C.venues) ? C.venues : [];
   const venueMap = new Map(venues.map((venue) => [venue.id, venue]));
   const grid = $("#eventGrid");
-  events.forEach((event, index) => {
-    const kind = kindFor(event);
-    const venue = event.venueId ? venueMap.get(event.venueId) : null;
-    const article = document.createElement("article");
-    article.className = "event-card reveal";
-    article.dataset.kind = kind;
-    article.innerHTML = `
-      <span class="event-index-watermark" aria-hidden="true">0${index + 1}</span>
-      <div class="event-art" aria-hidden="true">${eventVisuals[kind] || eventVisuals.ritual}</div>
-      <div class="event-info">
-        <div class="event-meta">${formatDate(event.date,{day:"2-digit",month:"short"}).toUpperCase()} <span>·</span> ${event.day || formatDate(event.date,{weekday:"long"}).toUpperCase()}</div>
-        <h3></h3>
-        <div class="event-time"></div>
-        <p class="event-description"></p>
-        <div class="event-venue"></div>
-      </div>`;
-    $("h3",article).textContent = event.name || "Wedding Function";
-    $(".event-time",article).textContent = event.time || "Time to be announced";
-    $(".event-description",article).textContent = event.description || "";
-    $(".event-venue",article).textContent = venue ? `VENUE · ${venue.name}` : "";
-    grid?.appendChild(article);
+  const renderEvents = (source) => {
+    if (!grid) return;
+    grid.replaceChildren();
+    const events = [...(Array.isArray(source) ? source : [])].sort((a,b) => (a.date || "").localeCompare(b.date || ""));
+    events.forEach((event, index) => {
+      const kind = kindFor(event);
+      const venue = event.venueId ? venueMap.get(event.venueId) : null;
+      const article = document.createElement("article");
+      article.className = "event-card reveal";
+      article.dataset.kind = kind;
+      article.innerHTML = `
+        <span class="event-index-watermark" aria-hidden="true">0${index + 1}</span>
+        <div class="event-art" aria-hidden="true">${eventVisuals[kind] || eventVisuals.ritual}</div>
+        <div class="event-info">
+          <div class="event-meta">${formatDate(event.date,{day:"2-digit",month:"short"}).toUpperCase()} <span>·</span> ${event.day || formatDate(event.date,{weekday:"long"}).toUpperCase()}</div>
+          <h3></h3><div class="event-time"></div><p class="event-description"></p><div class="event-venue"></div>
+        </div>`;
+      $("h3",article).textContent = event.name || "Wedding Function";
+      $(".event-time",article).textContent = event.time || "Time to be announced";
+      $(".event-description",article).textContent = event.description || "";
+      $(".event-venue",article).textContent = venue ? `VENUE · ${venue.name}` : "";
+      grid.appendChild(article);
+    });
+    if (window.gsap && window.ScrollTrigger && !reduced) {
+      gsap.fromTo(".event-card",{y:24,opacity:0},{y:0,opacity:1,duration:.55,stagger:.08,ease:"power2.out"});
+    }
+  };
+  renderEvents(C.events || []);
+
+  // Ten sample snapshots create a playful, swipeable scrapbook until real photos are added.
+  const memoryItems = [
+    ["A LITTLE BEGINNING","A moment worth keeping"],["SIDE BY SIDE","The best kind of days"],["LITTLE ADVENTURES","Everywhere with you"],
+    ["THE LAUGHING DAYS","A favourite memory"],["OUR KIND OF MAGIC","Made of little things"],["GOLDEN HOURS","A day to remember"],
+    ["THE HAPPY DETAILS","Collected with love"],["ANOTHER CHAPTER","More stories ahead"],["JUST US","A frame full of joy"],["FOREVER STARTS HERE","To all that is coming"]
+  ];
+  const memoryTrack=$("#memoryTrack");
+  memoryItems.forEach(([title,caption],i)=>{
+    const card=document.createElement("article");card.className="memory-card";card.style.setProperty("--tilt",`${[-5,3,-2,5,-4,2,-3,4,-1,3][i]}deg`);
+    const img=document.createElement("img");img.src=`https://picsum.photos/seed/chinmaya-seema-memory-${i+1}/640/800`;img.alt=`Sample memory photograph ${i+1}`;img.loading="lazy";img.addEventListener("error",()=>{img.src="assets/palace-at-dusk.webp";},{once:true});
+    const note=document.createElement("div");note.className="memory-note";note.innerHTML=`<span>MEMORY 0${i+1}</span><strong></strong><small></small>`;$("strong",note).textContent=title;$("small",note).textContent=caption;
+    card.append(img,note);memoryTrack?.appendChild(card);
   });
+  const memoryViewport=$("#memoryViewport");
+  $("#memoryPrev")?.addEventListener("click",()=>memoryViewport?.scrollBy({left:-Math.max(260,memoryViewport.clientWidth*.72),behavior:"smooth"}));
+  $("#memoryNext")?.addEventListener("click",()=>memoryViewport?.scrollBy({left:Math.max(260,memoryViewport.clientWidth*.72),behavior:"smooth"}));
+  memoryViewport?.addEventListener("keydown",(e)=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();memoryViewport.scrollBy({left:(e.key==="ArrowRight"?1:-1)*280,behavior:"smooth"});}});
 
   // Venue address and external map action.
   const firstVenue = venues[0];

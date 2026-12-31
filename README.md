@@ -72,3 +72,12 @@ The responsive stylesheet now has dedicated layouts for:
 - Touch devices, where hover-only blur and pointer effects are removed.
 
 Mobile details include thumb-sized navigation and RSVP controls, a two-column family selector, a stacked hero, full-width event cards, a four-part countdown that fits narrow screens, safe-area spacing for notched phones, and prevention of horizontal page overflow.
+
+
+## V6 updates
+
+- Family selection now switches the invitation copy, family names, closing family message and celebration programme between the Sahoo (groom) and Bagh (bride) sides.
+- Bride-side programme: Haldi on 7 February 2027, 10:30–11:00 AM; Reception from 6:00 PM; Wedding Ceremony from 8:00 PM.
+- Added a swipeable ten-photo sample Memory Lane scrapbook with tilted prints and dotted timeline styling. Replace the Picsum sample image URLs in `app.js` with your own photos when ready.
+- Added a venue-reference photograph for Hotel Royal Retreat, linked to the venue's official gallery. If the remote image is unavailable, the site falls back to its included palace scene image.
+- Updated cache-busting versions to `styles.css?v=6` and `app.js?v=6`.
